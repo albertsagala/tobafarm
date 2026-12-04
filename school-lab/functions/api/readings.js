@@ -2,7 +2,7 @@ const allowed = /^BTB-NODE-0[1-5]$/;
 const response=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 export async function onRequestGet({env}){
  if(!env.DB||env.PUBLISH_LIVE!=="true")return response({source:"physical",available:false,readings:[]},503);
- try{const {results}=await env.DB.prepare("SELECT node_id, temperature, humidity, timestamp FROM (SELECT node_id, temperature, humidity, timestamp, ROW_NUMBER() OVER (PARTITION BY node_id ORDER BY timestamp DESC) AS rn FROM readings WHERE timestamp >= datetime('now','-24 hours')) WHERE rn <= 60 ORDER BY timestamp ASC").all();return response({source:"physical",available:true,readings:results});}catch{return response({error:"database unavailable"},503);}
+ try{const {results}=await env.DB.prepare("SELECT node_id, temperature, humidity, timestamp FROM (SELECT node_id, temperature, humidity, timestamp, ROW_NUMBER() OVER (PARTITION BY node_id ORDER BY timestamp DESC) AS rn FROM readings WHERE timestamp >= strftime('%Y-%m-%dT%H:%M:%fZ','now','-24 hours')) WHERE rn <= 60 ORDER BY timestamp ASC").all();return response({source:"physical",available:true,readings:results});}catch{return response({error:"database unavailable"},503);}
 }
 export async function onRequestPost({request,env}){
  if(!env.DB||!env.NODE_TOKENS)return response({error:"ingestion not configured"},503);

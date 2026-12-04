@@ -29,7 +29,7 @@ function sample(){
  status("Waktu simulasi "+time+" detik · data lokal di browser.");render();
 }
 function plot(key){
- const ns=activeNodes(),ids=new Set(ns.map(n=>n.node_id)),rows=records.filter(r=>ids.has(r.node_id));const min=key==="temperature"?15:0,max=key==="temperature"?40:100;
+ const ns=activeNodes(),ids=new Set(ns.map(n=>n.node_id)),rows=records.filter(r=>ids.has(r.node_id));const vals=rows.filter(x=>x.received&&Number.isFinite(x[key])).map(x=>x[key]);const min=key==="temperature"?Math.min(15,Math.floor(Math.min(...vals)/5)*5):0,max=key==="temperature"?Math.max(40,Math.ceil(Math.max(...vals)/5)*5):100;
  const w=620,h=190,l=47,r=12,top=12,bottom=35,pw=w-l-r,ph=h-top-bottom;
  const times=rows.map(x=>x.time),start=times.length?Math.min(...times):0,end=times.length?Math.max(...times):1;
  const xx=t=>l+(t-start)/Math.max(1,end-start)*pw,yy=v=>top+(max-v)/(max-min)*ph;

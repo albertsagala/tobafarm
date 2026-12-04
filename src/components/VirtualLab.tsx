@@ -43,6 +43,7 @@ export function VirtualLab({ locale }: { locale: "en" | "id" }) {
           <h2 className="font-display text-3xl text-forest-deep">{id?"Laboratorium interaktif":"Interactive laboratory"}</h2>
           <a className="text-sm font-medium text-teal-deep underline" href={base+"index.html"}>{id?"Buka layar penuh":"Full-screen view"}</a>
         </div>
+        <p className="mb-3 text-sm text-muted">{id?"Jika simulator tidak tampil di bawah, gunakan tautan Buka layar penuh untuk menjalankan laboratorium secara langsung.":"If the simulator does not appear below, use the full-screen link to launch the laboratory directly."}</p>
         <iframe src={base+"index.html"} title="Electrical Engineering Virtual Laboratory" className="w-full rounded-2xl border border-[var(--line)] bg-white" style={{height:"1050px"}} loading="lazy" />
       </section>
     </main>

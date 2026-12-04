@@ -23,6 +23,12 @@ export function VirtualLab({ locale }: { locale: "en" | "id" }) {
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">{id ? "Eksplorasi tujuh eksperimen interaktif Teknik Elektro untuk siswa SMA/SMK, mahasiswa, dan guru. Ubah parameter, amati respons, dan hubungkan sensor, komunikasi, AI, energi, serta sistem kendali." : "Explore seven interactive electrical engineering experiments for school students, university students and teachers. Change parameters, observe responses and connect sensing, communications, AI, energy and control."}</p>
         <p className="mt-4 rounded-xl border border-[var(--line)] bg-white p-4 text-sm leading-6 text-muted">{id ? "Semua data dan model bersifat edukatif dan sintetis, bukan pengukuran langsung atau digital twin tervalidasi. Antarmuka simulator menggunakan bahasa Indonesia." : "All models and data are educational and synthetic, not live measurements or validated digital twins. The simulator interfaces are in Indonesian."}</p>
         <a href={base+"index.html"} className="mt-6 inline-flex rounded-full bg-forest px-6 py-3 font-medium text-white">{id ? "Buka semua simulator (layar penuh)" : "Open all simulators (full screen)"}</a>
+        <section className="mt-8 rounded-2xl border border-[var(--line)] bg-white p-6" aria-labelledby="lab-materials">
+          <p className="text-xs uppercase tracking-[0.22em] text-teal-deep">{id?"Materi seminar":"Seminar materials"}</p>
+          <h2 id="lab-materials" className="font-display mt-2 text-3xl text-forest-deep">Building Intelligent Systems</h2>
+          <p className="mt-2 max-w-3xl text-muted">{id?"Baca atau unduh slide presentasi, modul peserta, lembar kerja dan kuis, cover, serta panduan pemateri.":"Read or download presentation slides, participant module, worksheets and quiz, cover, and presenter guide."}</p>
+          <a href={id?"/id/lab-virtual/materi/":"/virtual-lab/materials/"} className="mt-4 inline-flex rounded-full bg-forest px-5 py-3 text-sm font-medium text-white">{id?"Lihat dan unduh materi":"View and download materials"}</a>
+        </section>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {labs.map(([en,ina,topic,descEn,descId,file],i)=><article key={en} className="flex flex-col rounded-2xl border border-[var(--line)] bg-white p-6">
             <p className="text-xs font-medium text-teal-deep">0{i+1} · {topic}</p>

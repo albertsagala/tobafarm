@@ -28,7 +28,7 @@ export function VirtualLab({ locale }: { locale: "en" | "id" }) {
             <p className="text-xs font-medium text-teal-deep">0{i+1} · {topic}</p>
             <h2 className="font-display mt-3 text-2xl text-forest-deep">{id ? ina : en}</h2>
             <p className="mt-2 flex-1 text-sm leading-6 text-muted">{id ? descId : descEn}</p>
-            <a className="mt-4 text-sm font-medium text-teal-deep underline" href={file?base+file:"#interactive-lab"}>{file?(id?"Buka simulator":"Open simulator"):(id?"Pilih eksperimen di laboratorium":"Choose experiment in laboratory")}</a>
+            <a className="mt-4 text-sm font-medium text-teal-deep underline" href={file ? base+file : base+"index.html?tab="+["robot","solar","signal","motor","ai"][i-2]}>{id?"Buka simulator":"Open simulator"}</a>
           </article>)}
         </div>
       </section>

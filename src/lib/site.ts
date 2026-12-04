@@ -19,6 +19,7 @@ export const navEn = [
   { href: "/#resources", label: "Resources" },
   { href: "/research-funding/", label: "Grants" },
   { href: "/services/", label: "Services & Training" },
+  { href: "/virtual-lab/", label: "Virtual Lab" },
 ] as const;
 
 export const navId = [
@@ -30,6 +31,7 @@ export const navId = [
   { href: "/id/#resources", label: "Sumber Belajar" },
   { href: "/research-funding/", label: "Hibah Riset" },
   { href: "/id/layanan/", label: "Layanan & Pelatihan" },
+  { href: "/id/lab-virtual/", label: "Lab Virtual" },
 ] as const;
 
 export const nav = navEn;

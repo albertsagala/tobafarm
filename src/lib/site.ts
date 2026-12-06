@@ -7,7 +7,7 @@ export const site = {
     "Toba Smart Farming develops and evaluates container-based indoor farming through distributed sensing, spatial microclimate analysis, and AI-assisted climate control.",
   locale: "en_US",
   language: "en",
-  email: "albertsagala333@gmail.com",
+  email: "",
 } as const;
 
 export const navEn = [

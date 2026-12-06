@@ -7,7 +7,7 @@ export const person = {
   url: "https://albert.tobasmartfarming.com",
   researchPlatformName: "Toba Smart Farming",
   researchPlatformUrl: "https://www.tobasmartfarming.com",
-  email: "albert@del.ac.id",
+
   description:
     "Albert Sagala is Associate Professor of Electrical Engineering at Institut Teknologi Del, Indonesia, and a PhD Candidate in Engineering Physics at Institut Teknologi Bandung.",
 } as const;

@@ -451,12 +451,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-sm text-cream/70">
-              Institutional email published on the staff page:{" "}
-              <a className="text-teal-bright" href={`mailto:${person.email}`}>
-                {person.email}
-              </a>
-            </p>
           </div>
         </section>
 

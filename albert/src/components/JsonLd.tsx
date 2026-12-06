@@ -6,7 +6,7 @@ export function JsonLd() {
     "@type": "Person",
     name: person.name,
     url: person.url,
-    email: person.email,
+
     jobTitle: person.title,
     description: person.description,
     affiliation: {

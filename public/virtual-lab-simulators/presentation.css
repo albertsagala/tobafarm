@@ -66,3 +66,21 @@ html:not(.lab-compact) #canvas .edge line:not([stroke="transparent"]){stroke-wid
 @media(max-width:1149px){html:not(.lab-compact) body[data-lab="network"] .workspace{grid-template-columns:130px minmax(0,1fr)}html:not(.lab-compact) body[data-lab="network"] .inspector{grid-column:1/-1}}
 @media(max-width:800px){html:not(.lab-compact) body{font-size:16px}html:not(.lab-compact) main{padding:10px}html:not(.lab-compact) :is(.small,small,.muted,.note,.guide,.legend,.hint,.summary,.pill){font-size:14px}html:not(.lab-compact) :is(button:not(.cell):not(.hole),select,input:not([type=range]):not([type=checkbox]):not([type=file]),a.navlink){font-size:15px}html:not(.lab-compact) .metric b{font-size:27px}html:not(.lab-compact) body[data-lab="network"] .workspace{grid-template-columns:1fr}}
 @media(max-width:420px){html:not(.lab-compact) .lab-presentation-toolbar{font-size:13px}html:not(.lab-compact) .lab-presentation-toolbar button{font-size:13px}}
+
+/* Give the projected topology more horizontal room at common 1024–1366px resolutions. */
+@media(min-width:801px) and (max-width:1440px){
+ html:not(.lab-compact) body[data-lab="network"] .workspace{grid-template-columns:145px minmax(0,1fr)}
+ html:not(.lab-compact) body[data-lab="network"] .inspector{grid-column:1/-1}
+ html:not(.lab-compact) body[data-lab="network"] .inspector #config{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+ html:not(.lab-compact) body[data-lab="network"] .inspector #config .sub{margin-top:0}
+}
+html:not(.lab-compact) body[data-lab="network"] #canvas .node text{font-size:13px}
+html:not(.lab-compact) body[data-lab="farm"] svg[aria-label="Tiga tingkat tanaman dengan node temperatur dan kelembapan"] text{font-weight:700}
+html:not(.lab-compact) body[data-lab="iot"] .chart text{font-size:13px}
+html:not(.lab-compact) body[data-lab="iot"] #charts{display:grid;gap:6px}
+html:not(.lab-compact) body[data-lab="bench"] .boardframe{border:2px solid #334155}
+html:not(.lab-compact) body[data-lab="bench"] .meter .screen{background:#d9f4de;color:#102d20}
+html:not(.lab-compact) body[data-lab="original"] .gridmap .cell{font-weight:750;font-size:clamp(11px,1.7vw,20px)}
+@media(max-width:600px){html:not(.lab-compact) body[data-lab="iot"] .metricgrid{grid-template-columns:1fr}html:not(.lab-compact) body[data-lab="farm"] .cards{grid-template-columns:1fr}}
+/* Keep the toolbar compact despite enlarged simulation controls. */
+html:not(.lab-compact) .lab-presentation-toolbar button{font-size:14px;min-height:36px}

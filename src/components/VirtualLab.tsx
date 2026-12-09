@@ -46,6 +46,15 @@ export function VirtualLab({ locale }: { locale: "en" | "id" }) {
           <span className="rounded-lg border border-[#9caebf] bg-white px-4 py-2">{groups.length} {t("bidang","subjects")}</span>
           <span className="rounded-lg border border-[#9caebf] bg-white px-4 py-2">{t("Simulasi · USB · Wi-Fi","Simulation · USB · Wi-Fi")}</span>
         </div>
+        <section className="mt-6 rounded-xl border border-[#8295a8] bg-[#102b43] p-5 text-white">
+          <p className="text-sm font-bold uppercase tracking-wide text-[#bcebe8]">Engineering Technology Showcase</p>
+          <h2 className="mt-1 text-2xl font-bold">{t("Demonstrasi dan akses peserta","Demonstrations and participant access")}</h2>
+          <p className="mt-2 max-w-3xl text-base leading-7 text-[#e4f2fc]">{t("Enam demo utama dalam 35 menit, navigasi 15 eksperimen, QR Code peserta dan paket lokal tanpa internet.","Six main demos in 35 minutes, navigation across 15 experiments, participant QR codes and an offline package.")}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a className="rounded-lg bg-white px-5 py-3 text-base font-bold text-[#10243a]" href={base+"showcase.html"}>{t("Mulai Demonstration Mode","Start Demonstration Mode")}</a>
+            <a className="rounded-lg border border-white px-5 py-3 text-base font-semibold text-white" href={base+"offline/Toba-Virtual-Lab.zip"} download>{t("Unduh paket offline ZIP","Download offline ZIP")}</a>
+          </div>
+        </section>
         <div className="mt-5 rounded-xl border border-[#8295a8] bg-white p-4 text-base leading-7 text-[#10243a]">
           <strong>{t("Siap untuk demonstrasi proyektor.","Projector-ready demonstrations.")}</strong>{" "}{t("Setiap simulator menggunakan tampilan kontras tinggi secara default. Gunakan tombol Proyektor, Ringkas, atau Layar penuh pada halaman eksperimen.","Each simulator uses a high-contrast display by default. Use Projector, Compact, or Full screen on the experiment page.")}
         </div>

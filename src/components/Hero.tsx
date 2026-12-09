@@ -5,11 +5,11 @@ export function Hero({locale="id"}:{locale?:"en"|"id"}) {
   const en=locale==="en", lab=en?"/virtual-lab/":"/id/lab-virtual/";
   const t=(english:string,indonesian:string)=>en?english:indonesian;
   return <section id="top" className="bg-white pt-[72px] lg:pt-[108px]">
-    <div className="relative isolate z-0 flex min-h-[490px] items-end overflow-hidden bg-navy text-white md:min-h-[535px] lg:min-h-[565px]">
-      <Image src="/images/gallery/container-overview.jpg" alt={t("Actual instrumented container farm in North Sumatra","Fasilitas kontainer riset berinstrumen di Sumatera Utara")} fill sizes="100vw" preload className="pointer-events-none object-cover object-center"/>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#102b43] via-[#102b43]/90 to-[#102b43]/30"/>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102b43]/90 via-transparent to-transparent"/>
-      <div className="relative mx-auto w-full max-w-7xl px-5 py-14 md:px-8 md:py-20">
+    <div style={{position:"relative",isolation:"isolate",zIndex:0,overflow:"hidden"}} className="relative isolate z-0 flex min-h-[490px] items-end overflow-hidden bg-navy text-white md:min-h-[535px] lg:min-h-[565px]">
+      <Image src="/images/gallery/container-overview.jpg" alt={t("Actual instrumented container farm in North Sumatra","Fasilitas kontainer riset berinstrumen di Sumatera Utara")} fill sizes="100vw" preload style={{pointerEvents:"none",zIndex:0,objectFit:"cover"}} className="pointer-events-none object-cover object-center"/>
+      <div aria-hidden style={{position:"absolute",inset:0,zIndex:1,pointerEvents:"none",background:"linear-gradient(90deg, rgba(16,43,67,.98), rgba(16,43,67,.88) 55%, rgba(16,43,67,.32))"}}/>
+      <div aria-hidden style={{position:"absolute",inset:0,zIndex:1,pointerEvents:"none",background:"linear-gradient(0deg, rgba(16,43,67,.85), transparent 80%)"}}/>
+      <div style={{position:"relative",zIndex:2}} className="relative mx-auto w-full max-w-7xl px-5 py-14 md:px-8 md:py-20">
         <p className="inline-flex border-l-4 border-[#9fe1cd] bg-[#102b43]/70 px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-bright sm:text-sm">{t("Research · Innovation · Education","Riset · Inovasi · Pendidikan")}</p>
         <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t("Where Agriculture Meets Intelligence.","Pertanian Cerdas, Inovasi dan Pendidikan.")}</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-white/95 md:text-xl md:leading-8">{t("From Lake Toba, advancing container-based indoor farming through distributed sensing, AI, intelligent control, and hands-on engineering education.","Dari Danau Toba, mengembangkan pertanian indoor berbasis kontainer melalui sensor terdistribusi, AI, kendali cerdas, dan pembelajaran teknik interaktif.")}</p>

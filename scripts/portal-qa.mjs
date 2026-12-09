@@ -70,6 +70,7 @@ for(const locale of ["en","id"]){
  await page.close();
 }
 await test("Related article links and latest article ordering",async()=>{const page=await fresh(1440,900);await ready(page,"/articles/vpd-container-farm/");assert.ok(await page.locator('a[data-growth-action="related_article"]').count()>0);assert.equal(await page.locator('a[data-growth-action="related_article"][href="/articles/vpd-container-farm/"]').count(),0);await ready(page,"/");const dates=await page.locator('section[aria-labelledby="latest-articles-title"] time').evaluateAll(els=>els.map(e=>e.getAttribute("datetime")));assert.deepEqual(dates,[...dates].sort().reverse());await page.close()});
+await test("Bilingual RSS feeds and search noindex sitemap policy",async()=>{for(const file of ["feed.xml","feed-id.xml"]){const xml=await readFile(resolve("out",file),"utf8");assert.ok(xml.includes('<rss version="2.0">'));assert.ok(xml.includes("<item>"));assert.ok(xml.includes("<pubDate>"));assert.ok(!xml.includes("<script"));}const sitemap=await readFile(resolve("out","sitemap.xml"),"utf8");for(const p of ["/insights/","/id/wawasan/"])assert.ok(sitemap.includes("<loc>https://www.tobasmartfarming.com"+p+"</loc>"));for(const p of ["/search/","/id/pencarian/"])assert.ok(!sitemap.includes("<loc>https://www.tobasmartfarming.com"+p+"</loc>"));});
 await lab.close();await browser.close();
 console.log("Passed:",count,"Issues:",issues.length);for(const i of issues)console.error(i);
 if(issues.length)process.exitCode=1;

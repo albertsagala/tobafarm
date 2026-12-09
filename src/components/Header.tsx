@@ -17,16 +17,16 @@ export function Header({locale="en",enHref="/",idHref="/id/"}:{
   const [mobile,setMobile]=useState(false);
   const [query,setQuery]=useState("");
   const root=useRef<HTMLElement>(null), toggle=useRef<HTMLButtonElement>(null), trigger=useRef<HTMLButtonElement|null>(null), search=useRef<HTMLInputElement>(null);
-  const close=()=>{setPanel(null);setMobile(false)};
+  const close=()=>{setPanel(null);setMobile(false);trigger.current=null};
   useEffect(()=>{
-    const onPointer=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node)){setPanel(null);setMobile(false)}};
-    const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape"){setPanel(null);setMobile(false);(trigger.current||toggle.current)?.focus()}};
-    const onResize=()=>{setPanel(null);setMobile(false)};
+    const onPointer=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node)){setPanel(null);setMobile(false);trigger.current=null}};
+    const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape"&&trigger.current){const previous=trigger.current;trigger.current=null;setPanel(null);setMobile(false);previous.focus()}};
+    const onResize=()=>{setPanel(null);setMobile(false);trigger.current=null};
     const bp=window.matchMedia("(min-width: 1024px)");
     document.addEventListener("pointerdown",onPointer);document.addEventListener("keydown",onKey);bp.addEventListener("change",onResize);
     return()=>{document.removeEventListener("pointerdown",onPointer);document.removeEventListener("keydown",onKey);bp.removeEventListener("change",onResize)};
   },[]);
-  useEffect(()=>{if(panel==="search")search.current?.focus()},[panel]);
+  useEffect(()=>{if(panel==="search")search.current?.focus();else if(panel)root.current?.querySelector<HTMLAnchorElement>("#portal-dropdown a")?.focus();},[panel]);
   const selected=groups.find(g=>g.key===panel);
   const results=groups.flatMap(g=>g.links.map(l=>({...l,group:g.label}))).filter(l=>(l.label+" "+l.group+" "+(l.description||"")).toLowerCase().includes(query.trim().toLowerCase())).filter((l,i,a)=>a.findIndex(x=>x.href===l.href)===i);
   return (
@@ -44,15 +44,15 @@ export function Header({locale="en",enHref="/",idHref="/id/"}:{
       <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-5 md:px-8">
         <a href={home} className="shrink-0 text-forest-deep" aria-label="Toba Smart Farming" onClick={close}><Logo/></a>
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t("Main navigation","Navigasi utama")}>
-          {groups.map(g=><button key={g.key} type="button" aria-expanded={panel===g.key} aria-controls="portal-dropdown" onClick={e=>{trigger.current=e.currentTarget;setPanel(v=>v===g.key?null:g.key)}} className={"inline-flex items-center gap-1 rounded-md px-2.5 py-3 text-sm font-semibold transition hover:bg-cream-soft hover:text-teal-deep "+(panel===g.key?"bg-cream-soft text-teal-deep":"text-forest-deep")}>{g.label}<ChevronDown size={14} aria-hidden/></button>)}
+          {groups.map(g=><button key={g.key} type="button" aria-expanded={panel===g.key} aria-controls={panel===g.key?"portal-dropdown":undefined} onClick={e=>{if(panel===g.key){close();return}trigger.current=e.currentTarget;setMobile(false);setPanel(g.key)}} className={"inline-flex items-center gap-1 rounded-md px-2.5 py-3 text-sm font-semibold transition hover:bg-cream-soft hover:text-teal-deep "+(panel===g.key?"bg-cream-soft text-teal-deep":"text-forest-deep")}>{g.label}<ChevronDown size={14} aria-hidden/></button>)}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" aria-label={t("Search navigation","Cari navigasi")} aria-expanded={panel==="search"} aria-controls="portal-dropdown" onClick={e=>{trigger.current=e.currentTarget;setMobile(false);setQuery("");setPanel(v=>v==="search"?null:"search")}} className="grid h-11 w-11 place-items-center rounded-md text-forest-deep hover:bg-cream-soft"><Search size={21} aria-hidden/></button>
+          <button type="button" aria-label={t("Search navigation","Cari navigasi")} aria-expanded={panel==="search"} aria-controls={panel==="search"?"portal-dropdown":undefined} onClick={e=>{if(panel==="search"){close();return}trigger.current=e.currentTarget;setMobile(false);setQuery("");setPanel("search")}} className="grid h-11 w-11 place-items-center rounded-md text-forest-deep hover:bg-cream-soft"><Search size={21} aria-hidden/></button>
           <a href={collaboration} onClick={close} className="hidden rounded-md bg-forest px-4 py-3 text-sm font-semibold text-white transition hover:bg-forest-mid xl:inline-flex">{t("Collaborate","Kolaborasi")}</a>
-          <button ref={toggle} type="button" aria-expanded={mobile} aria-controls="portal-mobile" aria-label={mobile?t("Close menu","Tutup menu"):t("Open menu","Buka menu")} onClick={()=>{trigger.current=toggle.current;setPanel(null);setMobile(v=>!v)}} className="grid h-11 w-11 place-items-center rounded-md text-forest-deep hover:bg-cream-soft lg:hidden">{mobile?<X aria-hidden/>:<Menu aria-hidden/>}</button>
+          <button ref={toggle} type="button" aria-expanded={mobile} aria-controls={mobile?"portal-mobile":undefined} aria-label={mobile?t("Close menu","Tutup menu"):t("Open menu","Buka menu")} onClick={()=>{if(mobile){close();return}trigger.current=toggle.current;setPanel(null);setMobile(true)}} className="grid h-11 w-11 place-items-center rounded-md text-forest-deep hover:bg-cream-soft lg:hidden">{mobile?<X aria-hidden/>:<Menu aria-hidden/>}</button>
         </div>
       </div>
-      {panel&&<div id="portal-dropdown" className="absolute inset-x-0 top-full max-h-[min(72vh,560px)] overflow-y-auto border-t border-[var(--line)] bg-white shadow-xl">
+      {panel&&<div id="portal-dropdown" className="absolute inset-x-0 top-full max-h-[min(calc(100dvh-116px),560px)] overflow-y-auto border-t border-[var(--line)] bg-white shadow-xl">
         <div className="mx-auto max-w-7xl px-5 py-6 md:px-8">
           {selected&&<div className="grid gap-6 md:grid-cols-[1fr_3fr]">
             <div className="border-l-4 border-teal pl-5"><p className="text-xs font-semibold uppercase tracking-wider text-teal-deep">TobaFarm</p><h2 className="mt-2 text-2xl font-bold text-forest-deep">{selected.label}</h2><p className="mt-2 text-sm leading-6 text-muted">{t("Explore the portal by topic.","Jelajahi portal berdasarkan topik.")}</p></div>

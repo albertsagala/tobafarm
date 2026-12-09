@@ -14,7 +14,7 @@ export function Hero({locale="id"}:{locale?:"en"|"id"}) {
         <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t("Where Agriculture Meets Intelligence.","Pertanian Cerdas, Inovasi dan Pendidikan.")}</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-white/95 md:text-xl md:leading-8">{t("From Lake Toba, advancing container-based indoor farming through distributed sensing, AI, intelligent control, and hands-on engineering education.","Dari Danau Toba, mengembangkan pertanian indoor berbasis kontainer melalui sensor terdistribusi, AI, kendali cerdas, dan pembelajaran teknik interaktif.")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#research-stories" className="rounded-md bg-teal-bright px-6 py-3.5 font-semibold text-navy transition hover:bg-white">{t("Explore research","Jelajahi riset")} →</a>
+          <a href={en?"/research/":"/id/pusat-riset/"} className="rounded-md bg-teal-bright px-6 py-3.5 font-semibold text-navy transition hover:bg-white">{t("Explore research","Jelajahi riset")} →</a>
           <Link href={lab} className="rounded-md border border-white/80 bg-navy/50 px-6 py-3.5 font-semibold text-white transition hover:bg-white hover:text-navy">{t("Virtual Laboratory","Laboratorium Virtual")} →</Link>
           <Link href={en?"/collaboration/":"/id/kolaborasi/"} className="rounded-md px-4 py-3.5 font-medium text-white underline underline-offset-4">{t("Collaborate","Kolaborasi")}</Link>
         </div>

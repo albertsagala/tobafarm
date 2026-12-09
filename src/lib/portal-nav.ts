@@ -18,6 +18,7 @@ export function portalGroups(locale: PortalLocale): PortalGroup[] {
       link("Collaboration","Kolaborasi",id?"/id/kolaborasi/":"/collaboration/")
     ]},
     {key:"research",label:t("Research","Riset"),links:[
+      link("Research Hub","Pusat Riset",id?"/id/pusat-riset/":"/research/","Documented projects, publications and evidence.","Proyek terdokumentasi, publikasi, dan bukti."),
       link("Research directions","Bidang riset",home+"#projects"),
       link("Research stories","Cerita riset",home+"#research-stories"),
       link("Publications","Publikasi",id?"/id/publikasi/":"/publications/"),

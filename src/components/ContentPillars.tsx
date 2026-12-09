@@ -8,7 +8,7 @@ export function ContentPillars({ locale = "id" }: { locale?: Locale }) {
   const pillars = [
     {
       icon: FlaskConical,
-      title: "Research & Innovation",
+      title: id ? "Riset & Inovasi" : "Research & Innovation",
       description: id
         ? "Riset pertanian cerdas, jaringan sensor, mikroklimat, AI, dan sistem kontrol berbasis data—dengan penekanan pada metode dan bukti eksperimen."
         : "Smart farming research, sensing networks, microclimates, AI, and data-driven control, grounded in methods and experimental evidence.",
@@ -17,16 +17,16 @@ export function ContentPillars({ locale = "id" }: { locale?: Locale }) {
     },
     {
       icon: BookOpen,
-      title: "Technology & Education",
+      title: id ? "Teknologi & Pendidikan" : "Technology & Education",
       description: id
         ? "Penjelasan teknis dan tutorial tentang IoT, keamanan siber, jaringan komputer, AI, serta rekayasa sistem."
         : "Technical explainers and tutorials on IoT, cybersecurity, computer networks, AI, and systems engineering.",
-      href: id ? "/id/#articles" : "/#articles",
-      action: id ? "Baca artikel teknis" : "Read technical articles",
+      href: id ? "/id/lab-virtual/" : "/virtual-lab/",
+      action: id ? "Jelajahi Laboratorium Virtual" : "Explore the Virtual Laboratory",
     },
     {
       icon: Lightbulb,
-      title: "Insights & Perspectives",
+      title: id ? "Wawasan & Perspektif" : "Insights & Perspectives",
       description: id
         ? "Analisis dan refleksi atas perkembangan teknologi dan isu aktual, dengan pemisahan yang jelas antara fakta, interpretasi, dan opini."
         : "Analysis and reflections on technology and current issues, clearly distinguishing verified facts, interpretation, and opinion.",
@@ -35,7 +35,7 @@ export function ContentPillars({ locale = "id" }: { locale?: Locale }) {
     },
   ];
   return (
-    <section aria-labelledby="content-pillars-title" className="bg-cream-soft py-14 md:py-20">
+    <section aria-labelledby="content-pillars-title" className="bg-white py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-deep">
           {id ? "Arah dan fokus TobaFarm" : "What TobaFarm covers"}
@@ -50,7 +50,7 @@ export function ContentPillars({ locale = "id" }: { locale?: Locale }) {
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {pillars.map(({ icon: Icon, title, description, href, action }) => (
-            <article key={title} className="flex h-full flex-col rounded-2xl border border-[var(--line)] bg-white p-6">
+            <article key={title} className="flex h-full flex-col rounded-lg border border-[var(--line)] bg-cream-soft p-6">
               <Icon aria-hidden="true" className="h-7 w-7 text-teal-deep" />
               <h3 className="font-display mt-5 text-2xl text-forest-deep">{title}</h3>
               <p className="mt-3 flex-1 text-sm leading-7 text-muted">{description}</p>

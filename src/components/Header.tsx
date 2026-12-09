@@ -30,7 +30,7 @@ export function Header({locale="en",enHref="/",idHref="/id/"}:{
   const selected=groups.find(g=>g.key===panel);
   const results=groups.flatMap(g=>g.links.map(l=>({...l,group:g.label}))).filter(l=>(l.label+" "+l.group+" "+(l.description||"")).toLowerCase().includes(query.trim().toLowerCase())).filter((l,i,a)=>a.findIndex(x=>x.href===l.href)===i);
   return (
-    <header ref={root} className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-white shadow-sm">
+    <header ref={root} className="fixed inset-x-0 top-0 z-[70] isolate border-b border-[var(--line)] bg-white shadow-sm">
       <div className="hidden bg-navy text-cream lg:block">
         <div className="mx-auto flex min-h-9 max-w-7xl items-center justify-between gap-5 px-8">
           <div className="flex items-center gap-5 text-xs font-medium">

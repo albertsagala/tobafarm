@@ -12,6 +12,7 @@ export function PortalQuickAccess({locale}:{locale:"en"|"id"}){
     {icon:BookOpen,title:t("Publications","Publikasi"),desc:t("Scholarly work and community engagement","Karya ilmiah dan pengabdian"),href:id?"/id/publikasi/":"/publications/"},
     {icon:GraduationCap,title:t("Research Grant Radar","Radar Hibah Riset"),desc:t("Research funding opportunities","Peluang pendanaan penelitian"),href:"/research-funding/"},
     {icon:CloudSun,title:t("Weather & monitoring","Cuaca & monitoring"),desc:t("BMKG forecast and labelled simulation","Prakiraan BMKG dan simulasi berlabel"),href:home+"#climate"},
+    {icon:CloudSun,title:"Toba AgroClimate",desc:t("Experimental crop-calendar pilot","Prototipe kalender tanam eksperimental"),href:"https://kalendertanam.tobasmartfarming.com/"},
     {icon:Handshake,title:t("Services & training","Layanan & pelatihan"),desc:t("Practical pilots and workshops","Pilot terapan dan workshop"),href:id?"/id/layanan/":"/services/"}
   ];
   return <section id="portal-access" className="bg-cream-soft py-14 md:py-20">

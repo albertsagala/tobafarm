@@ -1,10 +1,10 @@
 {
   "name": "tobafarm",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build --turbopack && node scripts/finalize-export.mjs",
+    "dev": "node scripts/generate-editorial.mjs && next dev",
+    "build": "node scripts/generate-editorial.mjs && next build --turbopack && node scripts/finalize-export.mjs && node scripts/generate-search-index.mjs",
     "start": "next start",
     "lint": "eslint"
   },

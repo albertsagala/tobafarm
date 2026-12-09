@@ -25,3 +25,13 @@ await writeFile(resolve(root,"content-index.json"),JSON.stringify({version:1,rec
 const bytes=(await stat(resolve(root,"content-index.json"))).size;
 console.log("SEARCH_INDEX",JSON.stringify({records:rows.length,bytes}));
 await writeFile("qa-artifacts/search-index-summary.json",JSON.stringify({records:rows.length,bytes,paths:rows.map(r=>r.path)},null,2));
+
+const editorial=JSON.parse(await readFile("src/generated/editorial.json","utf8"));
+const canonicalPaths=new Set(report.entries.map(r=>r.path));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+for(const locale of ["en","id"]){
+ const hub=locale==="id"?"/id/wawasan/":"/insights/",feed=locale==="id"?"feed-id.xml":"feed.xml";
+ const items=editorial.filter(r=>r.lang===locale&&r.kind==="article"&&r.date&&canonicalPaths.has(r.path)&&!Number.isNaN(Date.parse(r.date))).map(r=>"<item><title>"+esc(r.title)+"</title><link>"+esc(origin+r.path)+"</link><guid isPermaLink=\"true\">"+esc(origin+r.path)+"</guid><description>"+esc(r.description)+"</description><pubDate>"+new Date(r.date+"T00:00:00Z").toUTCString()+"</pubDate></item>");
+ await writeFile(resolve(root,feed),'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Toba Smart Farming — '+(locale==="id"?"Artikel dan Wawasan":"Articles and Insights")+'</title><link>'+origin+hub+'</link><description>Research, engineering and agriculture articles</description><language>'+locale+'</language>'+items.join("")+'</channel></rss>');
+ console.log("RSS_FEED",locale,items.length);
+}

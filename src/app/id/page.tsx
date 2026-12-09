@@ -15,9 +15,9 @@ import { Hero } from "@/components/Hero";
 import { Research } from "@/components/Research";
 
 export const metadata: Metadata = {
-  title: "Riset Pertanian dalam Ruang Berbasis Kontainer",
-  description: "Fasilitas indoor farming 10 kaki untuk jaringan sensor, analisis mikroklimat spasial, dan kontrol iklim berbasis AI.",
-  alternates: { canonical: "/id/", languages: { en: "/", id: "/id/" } },
+  title: "Portal Riset, Inovasi dan Pendidikan",
+  description: "Portal riset pertanian presisi, IoT, kontrol iklim berbasis AI, dan laboratorium teknik interaktif dari Toba, Indonesia.",
+  alternates: { canonical: "/id/", languages: { en: "/", id: "/id/", "x-default": "/" } },
 };
 
 export default function Home() {

@@ -13,12 +13,12 @@ import { Hero } from "@/components/Hero";
 import { ResearchStories, CollaborationPaths, ResourceLinks } from "@/components/ResearchStories";
 
 export const metadata: Metadata = {
-  title: "Container-Based Indoor Farming Research",
+  title: "Research, Innovation & Education Portal",
   description:
-    "A 10-ft instrumented indoor farm in Toba, Indonesia for distributed sensing, spatial microclimate analysis, and AI-assisted climate control.",
+    "Explore research in precision agriculture, AI-assisted climate control, IoT and interactive engineering laboratories from Toba, Indonesia.",
   alternates: {
     canonical: "/",
-    languages: { en: "/", id: "/id/" },
+    languages: { en: "/", id: "/id/", "x-default": "/" },
   },
 };
 

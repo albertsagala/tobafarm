@@ -2,9 +2,9 @@ export const site = {
   name: "Toba Smart Farming",
   shortName: "Toba",
   url: "https://www.tobasmartfarming.com",
-  tagline: "Container-based indoor farming research",
+  tagline: "Research, Innovation & Education Portal",
   description:
-    "Toba Smart Farming develops and evaluates container-based indoor farming through distributed sensing, spatial microclimate analysis, and AI-assisted climate control.",
+    "Toba Smart Farming is a research, innovation and education portal for precision agriculture, distributed sensing, AI-assisted climate control, and interactive engineering education.",
   locale: "en_US",
   language: "en",
   email: "",

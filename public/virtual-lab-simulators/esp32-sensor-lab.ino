@@ -5,9 +5,9 @@
 #include <BH1750.h>
 #include <DHT.h>
 #include <math.h>
-constexpr int SDA_PIN = 21;
-constexpr int SCL_PIN = 22;
-constexpr int DHT_PIN = 4;
+constexpr int SDA_PIN = 18;
+constexpr int SCL_PIN = 19;
+constexpr int DHT_PIN = 21;
 constexpr uint32_t SAMPLE_MS = 2500;
 DHT dht(DHT_PIN, DHT22);
 BH1750 lightMeter;

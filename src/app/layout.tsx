@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { PortalLocale } from "@/components/PortalLocale";
+import { GrowthAnalytics } from "@/components/GrowthAnalytics";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { site } from "@/lib/site";
 const body = Outfit({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
  robots: { index: true, follow: true }, icons: { icon: "/favicon.svg" },
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
- return <html lang="en" suppressHydrationWarning className={`${body.variable} h-full antialiased`}><body className="flex min-h-full flex-col bg-cream-soft text-ink"><JsonLd /><AnalyticsConsent /><PortalLocale />{children}</body></html>;
+ return <html lang="en" suppressHydrationWarning className={`${body.variable} h-full antialiased`}><body className="flex min-h-full flex-col bg-cream-soft text-ink"><JsonLd /><AnalyticsConsent /><GrowthAnalytics /><PortalLocale />{children}</body></html>;
 }

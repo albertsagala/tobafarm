@@ -21,10 +21,10 @@ export function Logo({ className = "" }: { className?: string }) {
         <circle cx="18" cy="25" r="1.7" className="fill-cream" />
       </svg>
       <span className="leading-tight">
-        <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-teal">
+        <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-current">
           Toba
         </span>
-        <span className="block text-sm font-medium tracking-wide">
+        <span className="block text-base font-semibold tracking-tight">
           Smart Farming
         </span>
       </span>

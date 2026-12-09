@@ -1,3 +1,4 @@
+import { PortalQuickAccess } from "@/components/PortalQuickAccess";
 import { LatestArticles } from "@/components/LatestArticles";
 import { ContentPillars } from "@/components/ContentPillars";
 import { ClimateMetrics } from "@/components/ClimateMetrics";
@@ -61,12 +62,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-cream-soft">
       <Header locale="en" />
-      <main id="main">
+      <main id="main" className="portal-home portal-en">
         <Hero locale="en" />
         <ContentPillars locale="en" />
+        <PortalQuickAccess locale="en" />
         <LatestArticles locale="en" />
-        <ClimateMetrics locale="en" />
         <ResearchStories locale="en" />
+        <ClimateMetrics locale="en" />
 
         <section id="about" className="scroll-mt-24 bg-cream-soft py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr]">

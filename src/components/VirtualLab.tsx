@@ -34,61 +34,64 @@ const urlFor = (i: number) => base + (labs[i][5] || "index.html?tab=" + ["robot"
 export function VirtualLab({ locale }: { locale: "en" | "id" }) {
   const id = locale === "id";
   const t = (ina: string, en: string) => id ? ina : en;
-  return <div className="min-h-screen bg-cream-soft">
+  return <div className="min-h-screen bg-[#f0f4f8]">
     <Header locale={locale} enHref="/virtual-lab/" idHref="/id/lab-virtual/" />
     <main id="main" className="pt-28 pb-16">
       <section className="mx-auto max-w-7xl px-5 md:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep">{t("Sumber belajar · Teknik Elektro","Learning resources · Electrical engineering")}</p>
-        <h1 className="font-display mt-3 text-4xl text-forest-deep md:text-5xl">{t("Laboratorium Virtual Teknik Elektro","Electrical Engineering Virtual Laboratory")}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-muted">{t("Pilih bidang yang ingin dipelajari, jalankan eksperimen, ubah parameter, lalu amati hasilnya. Untuk siswa SMA/SMK, mahasiswa, dan guru.","Choose a subject, launch an experiment, adjust parameters and observe the results. For school students, university students and teachers.")}</p>
-        <div className="mt-5 flex flex-wrap gap-3 text-sm font-medium text-forest-deep">
-          <span className="rounded-lg border border-[var(--line)] bg-white px-4 py-2">{labs.length} {t("eksperimen","experiments")}</span>
-          <span className="rounded-lg border border-[var(--line)] bg-white px-4 py-2">{groups.length} {t("bidang","subjects")}</span>
-          <span className="rounded-lg border border-[var(--line)] bg-white px-4 py-2">{t("Simulasi · USB · Wi-Fi","Simulation · USB · Wi-Fi")}</span>
+        <p className="text-sm font-bold uppercase tracking-wide text-[#075b65]">{t("Sumber belajar · Teknik Elektro","Learning resources · Electrical engineering")}</p>
+        <h1 className="mt-3 font-sans text-4xl font-bold leading-tight text-[#10243a] md:text-5xl">{t("Laboratorium Virtual Teknik Elektro","Electrical Engineering Virtual Laboratory")}</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#34465a]">{t("Pilih bidang yang ingin dipelajari, jalankan eksperimen, ubah parameter, lalu amati hasilnya. Untuk siswa SMA/SMK, mahasiswa, dan guru.","Choose a subject, launch an experiment, adjust parameters and observe the results. For school students, university students and teachers.")}</p>
+        <div className="mt-5 flex flex-wrap gap-3 text-base font-semibold text-[#10243a]">
+          <span className="rounded-lg border border-[#9caebf] bg-white px-4 py-2">{labs.length} {t("eksperimen","experiments")}</span>
+          <span className="rounded-lg border border-[#9caebf] bg-white px-4 py-2">{groups.length} {t("bidang","subjects")}</span>
+          <span className="rounded-lg border border-[#9caebf] bg-white px-4 py-2">{t("Simulasi · USB · Wi-Fi","Simulation · USB · Wi-Fi")}</span>
+        </div>
+        <div className="mt-5 rounded-xl border border-[#8295a8] bg-white p-4 text-base leading-7 text-[#10243a]">
+          <strong>{t("Siap untuk demonstrasi proyektor.","Projector-ready demonstrations.")}</strong>{" "}{t("Setiap simulator menggunakan tampilan kontras tinggi secara default. Gunakan tombol Proyektor, Ringkas, atau Layar penuh pada halaman eksperimen.","Each simulator uses a high-contrast display by default. Use Projector, Compact, or Full screen on the experiment page.")}
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <article className="rounded-2xl border border-[var(--line)] bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-teal-deep">{t("Praktikum perangkat nyata","Physical hardware lab")}</p>
-            <h2 className="font-display mt-2 text-2xl text-forest-deep">ESP32 Live IoT Laboratory</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{t("BH1750 dan DHT22: pilih simulasi, USB lokal, atau Wi-Fi Remote. Firmware dan panduan tersedia.","BH1750 and DHT22: choose simulation, local USB or Wi-Fi Remote. Firmware and guide included.")}</p>
-            <a href={urlFor(13)} className="mt-4 inline-flex rounded-lg bg-forest px-5 py-3 text-sm font-medium text-white">{t("Mulai praktikum ESP32","Start ESP32 lab")} →</a>
+          <article className="rounded-2xl border border-[#9caebf] bg-white p-5">
+            <p className="text-sm font-bold uppercase tracking-wide text-[#075b65]">{t("Praktikum perangkat nyata","Physical hardware lab")}</p>
+            <h2 className="mt-2 font-sans text-2xl font-bold text-[#10243a]">ESP32 Live IoT Laboratory</h2>
+            <p className="mt-2 text-base leading-7 text-[#34465a]">{t("BH1750 dan DHT22: pilih simulasi, USB lokal, atau Wi-Fi Remote. Firmware dan panduan tersedia.","BH1750 and DHT22: choose simulation, local USB or Wi-Fi Remote. Firmware and guide included.")}</p>
+            <a href={urlFor(13)} className="mt-4 inline-flex rounded-lg bg-[#075b65] px-5 py-3 text-base font-semibold text-white">{t("Mulai praktikum ESP32","Start ESP32 lab")} →</a>
           </article>
-          <article className="rounded-2xl border border-[var(--line)] bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-teal-deep">{t("Panduan & materi","Guides & materials")}</p>
-            <h2 className="font-display mt-2 text-2xl text-forest-deep">Building Intelligent Systems</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{t("Slide presentasi, modul peserta, lembar kerja, kuis, dan panduan pemateri.","Presentation slides, participant module, worksheets, quiz and presenter guide.")}</p>
-            <a href={id?"/id/lab-virtual/materi/":"/virtual-lab/materials/"} className="mt-4 inline-flex rounded-lg border border-forest px-5 py-3 text-sm font-medium text-forest-deep">{t("Lihat materi","View materials")} →</a>
+          <article className="rounded-2xl border border-[#9caebf] bg-white p-5">
+            <p className="text-sm font-bold uppercase tracking-wide text-[#075b65]">{t("Panduan & materi","Guides & materials")}</p>
+            <h2 className="mt-2 font-sans text-2xl font-bold text-[#10243a]">Building Intelligent Systems</h2>
+            <p className="mt-2 text-base leading-7 text-[#34465a]">{t("Slide presentasi, modul peserta, lembar kerja, kuis, dan panduan pemateri.","Presentation slides, participant module, worksheets, quiz and presenter guide.")}</p>
+            <a href={id?"/id/lab-virtual/materi/":"/virtual-lab/materials/"} className="mt-4 inline-flex rounded-lg border border-[#637b90] px-5 py-3 text-base font-semibold text-[#10243a]">{t("Lihat materi","View materials")} →</a>
           </article>
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
-          <aside className="rounded-2xl border border-[var(--line)] bg-white p-4 lg:sticky lg:top-28">
-            <h2 className="text-sm font-semibold text-forest-deep">{t("Bidang eksperimen","Experiment subjects")}</h2>
+          <aside className="rounded-2xl border border-[#9caebf] bg-white p-4 lg:sticky lg:top-28">
+            <h2 className="text-base font-bold text-[#10243a]">{t("Bidang eksperimen","Experiment subjects")}</h2>
             <nav aria-label={t("Bidang eksperimen","Experiment subjects")} className="mt-3 flex flex-wrap gap-2 lg:flex-col">
-              {groups.map((g)=><a key={g.slug} href={"#"+g.slug} className="flex items-center justify-between gap-3 rounded-lg border border-[var(--line)] px-3 py-2 text-sm text-forest-deep hover:bg-cream-soft"><span>{id?g.ina:g.en}</span><span className="text-xs text-muted">{g.indices.length}</span></a>)}
+              {groups.map((g)=><a key={g.slug} href={"#"+g.slug} className="flex items-center justify-between gap-3 rounded-lg border border-[#9caebf] px-3 py-2 text-base font-medium text-[#10243a] hover:bg-[#e6eef6]"><span>{id?g.ina:g.en}</span><span className="text-sm text-[#34465a]">{g.indices.length}</span></a>)}
             </nav>
-            <div className="mt-4 border-t border-[var(--line)] pt-3 text-xs leading-5 text-muted">{t("Pilih kategori, buka eksperimen, atur parameter, amati hasil, lalu kerjakan tantangan.","Choose a category, open an experiment, adjust parameters, observe results, then complete the challenge.")}</div>
+            <div className="mt-4 border-t border-[#9caebf] pt-3 text-sm leading-6 text-[#34465a]">{t("Pilih kategori, buka eksperimen, atur parameter, amati hasil, lalu kerjakan tantangan.","Choose a category, open an experiment, adjust parameters, observe results, then complete the challenge.")}</div>
           </aside>
           <div className="min-w-0 space-y-9">
             {groups.map((g, groupIndex)=><section key={g.slug} id={g.slug} aria-labelledby={g.slug+"-title"} className="scroll-mt-28">
-              <div className="mb-4 border-b border-[var(--line)] pb-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-teal-deep">{t("Bidang","Subject")} {String(groupIndex+1).padStart(2,"0")} · {g.indices.length} {t("eksperimen","experiments")}</p>
-                <h2 id={g.slug+"-title"} className="font-display mt-1 text-2xl text-forest-deep md:text-3xl">{id?g.ina:g.en}</h2>
-                <p className="mt-1 text-sm leading-6 text-muted">{id?g.descId:g.descEn}</p>
+              <div className="mb-4 border-b border-[#9caebf] pb-3">
+                <p className="text-sm font-bold uppercase tracking-wide text-[#075b65]">{t("Bidang","Subject")} {String(groupIndex+1).padStart(2,"0")} · {g.indices.length} {t("eksperimen","experiments")}</p>
+                <h2 id={g.slug+"-title"} className="mt-1 font-sans text-2xl font-bold text-[#10243a] md:text-3xl">{id?g.ina:g.en}</h2>
+                <p className="mt-1 text-base leading-7 text-[#34465a]">{id?g.descId:g.descEn}</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {g.indices.map((i)=>{const [en,ina,topic,descEn,descId]=labs[i];return <article key={en} className="flex min-w-0 flex-col rounded-xl border border-[var(--line)] bg-white p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium"><span className="text-teal-deep">{t("Eksperimen","Experiment")} {String(i+1).padStart(2,"0")}</span><span className="rounded-md bg-cream-soft px-2 py-1 text-muted">{i===13?t("Simulasi + perangkat nyata","Simulation + hardware"):t("Simulasi","Simulation")}</span></div>
-                  <h3 className="font-display mt-3 text-xl text-forest-deep">{id?ina:en}</h3>
-                  <p className="mt-1 text-xs text-teal-deep">{topic}</p>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-muted">{id?descId:descEn}</p>
-                  <a className="mt-4 inline-flex items-center justify-between rounded-lg border border-[var(--line)] px-3 py-2.5 text-sm font-semibold text-forest-deep hover:bg-cream-soft" href={urlFor(i)}>{t("Buka eksperimen","Open experiment")} <span aria-hidden="true">→</span></a>
+                {g.indices.map((i)=>{const [en,ina,topic,descEn,descId]=labs[i];return <article key={en} className="flex min-w-0 flex-col rounded-xl border border-[#9caebf] bg-white p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold"><span className="text-[#075b65]">{t("Eksperimen","Experiment")} {String(i+1).padStart(2,"0")}</span><span className="rounded-md bg-[#e6eef6] px-2 py-1 text-[#34465a]">{i===13?t("Simulasi + perangkat nyata","Simulation + hardware"):t("Simulasi","Simulation")}</span></div>
+                  <h3 className="mt-3 font-sans text-xl font-bold text-[#10243a]">{id?ina:en}</h3>
+                  <p className="mt-1 text-sm font-semibold text-[#075b65]">{topic}</p>
+                  <p className="mt-2 flex-1 text-base leading-7 text-[#34465a]">{id?descId:descEn}</p>
+                  <a className="mt-4 inline-flex items-center justify-between rounded-lg border border-[#9caebf] px-3 py-2.5 text-base font-bold text-[#10243a] hover:bg-cream-soft" href={urlFor(i)}>{t("Buka eksperimen","Open experiment")} <span aria-hidden="true">→</span></a>
                 </article>;})}
               </div>
             </section>)}
-            <section className="rounded-xl border border-[var(--line)] bg-white p-5">
-              <h2 className="font-display text-xl text-forest-deep">{t("Catatan penggunaan","Usage notes")}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">{t("Simulasi memakai data sintetis dan model edukatif, bukan digital twin tervalidasi. ESP32 mendukung USB pada browser kompatibel dan Wi-Fi Remote jika feed publik aktif. Antarmuka simulator berbahasa Indonesia.","Simulations use synthetic data and educational models, not validated digital twins. ESP32 supports USB on compatible browsers and Wi-Fi Remote when the public feed is enabled. Simulator interfaces are in Indonesian.")}</p>
-              <div className="mt-3 flex flex-wrap gap-4 text-sm text-teal-deep"><a className="underline" href={base+"index.html"}>{t("Simulator interaktif","Interactive simulators")}</a><a className="underline" href={base+"explorer.html"}>Lab Explorer</a></div>
+            <section className="rounded-xl border border-[#9caebf] bg-white p-5">
+              <h2 className="font-sans text-xl font-bold text-[#10243a]">{t("Catatan penggunaan","Usage notes")}</h2>
+              <p className="mt-2 text-base leading-7 text-[#34465a]">{t("Simulasi memakai data sintetis dan model edukatif, bukan digital twin tervalidasi. ESP32 mendukung USB pada browser kompatibel dan Wi-Fi Remote jika feed publik aktif. Antarmuka simulator berbahasa Indonesia.","Simulations use synthetic data and educational models, not validated digital twins. ESP32 supports USB on compatible browsers and Wi-Fi Remote when the public feed is enabled. Simulator interfaces are in Indonesian.")}</p>
+              <div className="mt-3 flex flex-wrap gap-4 text-sm text-[#075b65]"><a className="underline" href={base+"index.html"}>{t("Simulator interaktif","Interactive simulators")}</a><a className="underline" href={base+"explorer.html"}>Lab Explorer</a></div>
             </section>
           </div>
         </div>

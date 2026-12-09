@@ -1,0 +1,46 @@
+name: Portal V3 acceptance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build static portal
+        run: npm run build
+      - name: Network engine regression
+        run: node public/virtual-lab-simulators/network-lab/engine.test.cjs
+      - name: Install isolated browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tobafarm-qa" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/tobafarm-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser acceptance tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory out > /tmp/tobafarm-qa-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/tobafarm-qa/node_modules/playwright" node scripts/portal-qa.mjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-v3-screenshots
+          path: qa-artifacts/
+          if-no-files-found: ignore

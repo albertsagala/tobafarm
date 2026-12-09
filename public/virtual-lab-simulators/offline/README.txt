@@ -1,0 +1,1 @@
+Toba Virtual Lab offline package. Extract ZIP, then open showcase.html or serve on localhost. Remote mode needs online service.

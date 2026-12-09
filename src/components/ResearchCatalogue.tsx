@@ -1,0 +1,20 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { clusters, projects, projectPath, statusLabels, type Locale } from "@/lib/research-hub";
+
+export function ResearchCatalogue({locale}:{locale:Locale}){
+ const id=locale==="id", t=(en:string,ina:string)=>id?ina:en;
+ const [cluster,setCluster]=useState("all"),[status,setStatus]=useState("all"),[query,setQuery]=useState("");
+ const filtered=projects.filter(p=>(cluster==="all"||cluster===p.cluster)&&(status==="all"||status===p.status)&&[p.title.en,p.title.id,p.method[locale],p.question[locale],p.year,p.slug].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+ return <section id="projects" className="scroll-mt-32 bg-white py-14 md:py-20"><div className="mx-auto max-w-7xl px-5 md:px-8">
+ <p className="text-xs font-bold uppercase tracking-widest text-teal-deep">{t("Research registry","Katalog penelitian")}</p><h2 className="mt-3 text-3xl font-bold text-forest-deep md:text-4xl">{t("Explore documented projects","Jelajahi proyek terdokumentasi")}</h2>
+ <div className="mt-6 grid gap-3 rounded-xl border border-[var(--line)] bg-cream-soft p-4 md:grid-cols-[2fr_1fr_1fr]">
+ <label className="text-sm font-semibold">{t("Search projects","Cari proyek")}<input id="research-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("DQN, IoT, 2025…","DQN, IoT, 2025…")} className="mt-2 block w-full rounded-md border border-[var(--line)] bg-white px-3 py-3 font-normal"/></label>
+ <label className="text-sm font-semibold">{t("Research cluster","Klaster riset")}<select id="research-cluster" value={cluster} onChange={e=>setCluster(e.target.value)} className="mt-2 block w-full rounded-md border border-[var(--line)] bg-white px-3 py-3 font-normal"><option value="all">{t("All clusters","Semua klaster")}</option>{clusters.map(c=><option key={c.id} value={c.id}>{c.title[locale]}</option>)}</select></label>
+ <label className="text-sm font-semibold">{t("Evidence status","Status bukti")}<select id="research-status" value={status} onChange={e=>setStatus(e.target.value)} className="mt-2 block w-full rounded-md border border-[var(--line)] bg-white px-3 py-3 font-normal"><option value="all">{t("All statuses","Semua status")}</option>{Object.entries(statusLabels).map(([key,label])=><option key={key} value={key}>{label[locale]}</option>)}</select></label>
+ </div><div className="mt-4 flex items-center justify-between gap-3"><p id="research-count" role="status" className="text-sm text-muted">{filtered.length} / {projects.length} {t("projects","proyek")}</p><button type="button" onClick={()=>{setCluster("all");setStatus("all");setQuery("")}} className="text-sm font-semibold text-teal-deep underline">{t("Reset filters","Reset filter")}</button></div>
+ <div id="research-results" className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{filtered.map(p=><article key={p.slug} className="flex min-w-0 flex-col rounded-xl border border-[var(--line)] bg-white p-5"><div className="flex flex-wrap items-center gap-2 text-xs"><span className="font-semibold text-teal-deep">{p.year}</span><span className="rounded-full border border-[var(--line)] bg-cream-soft px-2.5 py-1 text-forest-deep">{statusLabels[p.status][locale]}</span></div><p className="mt-3 text-xs font-medium text-muted">{clusters.find(c=>c.id===p.cluster)?.title[locale]}</p><h3 className="mt-2 text-xl font-bold leading-snug text-forest-deep"><Link href={projectPath(locale,p.slug)} className="hover:underline">{p.title[locale]}</Link></h3><p className="mt-3 flex-1 text-sm leading-6 text-muted">{p.question[locale]}</p><Link href={projectPath(locale,p.slug)} className="mt-5 border-t border-[var(--line)] pt-4 text-sm font-semibold text-teal-deep hover:underline">{t("View research record","Lihat rekam riset")} →</Link></article>)}</div>
+ {!filtered.length&&<p className="rounded-lg border border-[var(--line)] bg-cream-soft p-5">{t("No matching projects. Try another filter.","Tidak ada proyek yang cocok. Ubah filter pencarian.")}</p>}
+ </div></section>
+}

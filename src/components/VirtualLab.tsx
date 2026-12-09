@@ -17,6 +17,7 @@ const labs = [
   ["Smart grid and electrical power", "Smart grid dan tenaga listrik", "Power systems · Microgrid", "Balance solar power, battery power and electrical demand.", "Seimbangkan daya surya, baterai dan kebutuhan listrik.", "explorer.html?tab=grid"],
   ["Virtual Electronics Bench", "Virtual Electronics Bench", "Breadboard · DC circuits · Virtual multimeter", "Build your own circuit with wires, resistors, LEDs and switches; measure node voltages and component currents.", "Rangkai jumper, resistor, LED dan sakelar pada breadboard virtual; ukur tegangan dan arus komponen.", "electronics-bench.html"],
   ["ESP32 Live IoT Laboratory", "ESP32 Live IoT Laboratory", "BH1750 · DHT22 · USB · Wi-Fi", "Explore light, temperature and humidity in simulation, over local USB, or via the public remote sensor feed when enabled.", "Eksplorasi cahaya, suhu dan kelembapan melalui simulasi, USB lokal, atau feed ESP32 jarak jauh jika diaktifkan.", "esp32-live-iot.html"],
+  ["Toba Network Lab V1.0", "Toba Network Lab V1.0", "IPv4 · Ethernet · Static routing · CLI", "Build a topology with PCs, switches, routers and servers; configure IP, ping, trace and inspect packet events.", "Bangun topologi PC, switch, router, dan server; konfigurasi IPv4, static route, ping, traceroute, CLI dan animasi paket.", "network-lab/index.html"],
 ] as const;
 
 const groups = [
@@ -25,6 +26,7 @@ const groups = [
   { slug: "automation", en: "Control, automation & robotics", ina: "Kendali, otomasi & robotika", descEn: "Observe feedback, motion and decision making.", descId: "Amati umpan balik, gerak, dan pengambilan keputusan.", indices: [5,2,8] },
   { slug: "energy", en: "Energy & electrical power", ina: "Energi & sistem tenaga listrik", descEn: "Balance generation, storage and demand.", descId: "Seimbangkan pembangkitan, penyimpanan, dan beban.", indices: [3,11] },
   { slug: "ai-farming", en: "AI & smart farming", ina: "AI & pertanian cerdas", descEn: "Explore intelligent monitoring and agricultural control.", descId: "Eksplorasi monitoring cerdas dan kendali pertanian.", indices: [6,1] },
+  { slug: "networking", en: "Computer networking & internetworking", ina: "Jaringan Komputer & Antar Jaringan", descEn: "Build, configure and troubleshoot Ethernet and IPv4 networks.", descId: "Rancang, konfigurasi dan telusuri gangguan jaringan Ethernet dan IPv4.", indices: [14] },
 ] as const;
 
 const urlFor = (i: number) => base + (labs[i][5] || "index.html?tab=" + ["robot","solar","signal","motor","ai"][i-2]);

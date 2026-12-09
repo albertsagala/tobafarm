@@ -62,7 +62,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-cream-soft">
       <Header locale="en" />
-      <main id="main" className="portal-home">
+      <main id="main" className="portal-home portal-en">
         <Hero locale="en" />
         <ContentPillars locale="en" />
         <PortalQuickAccess locale="en" />

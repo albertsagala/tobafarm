@@ -61,7 +61,7 @@ export function Header({locale="en",enHref="/",idHref="/id/"}:{
           {panel==="search"&&<div>
             <label htmlFor="portal-search" className="block font-semibold text-forest-deep">{t("Find a portal section","Temukan bagian portal")}</label>
             <input ref={search} id="portal-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Search navigation links…","Cari tautan navigasi…")} className="mt-3 w-full rounded-md border border-[var(--line)] px-4 py-3"/>
-            <p className="mt-2 text-xs text-muted">{t("Searches navigation links, not full article contents.","Mencari tautan navigasi, bukan isi lengkap artikel.")}</p>
+            <p className="mt-2 text-xs text-muted">{t("Searches navigation links. For article text and other public content, use the full search.","Mencari tautan navigasi. Untuk isi artikel dan konten publik lainnya, gunakan pencarian lengkap.")}</p><button type="button" className="mt-3 rounded-md bg-forest px-4 py-2 font-semibold text-white" onClick={()=>{try{sessionStorage.setItem("tobafarm-search-handoff",query.slice(0,150))}catch{}window.location.assign(id?"/id/pencarian/":"/search/")}}>{t("Search all content","Cari seluruh konten")} →</button>
             <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{results.map(l=><a key={l.href} href={l.href} onClick={close} className="rounded-md border border-[var(--line)] p-3 hover:bg-cream-soft"><span className="block text-xs text-teal-deep">{l.group}</span><span className="font-semibold">{l.label}</span></a>)}</div>
             {!results.length&&<p className="mt-4 text-muted">{t("No matching links.","Tidak ada tautan yang cocok.")}</p>}
           </div>}

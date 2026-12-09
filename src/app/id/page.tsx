@@ -1,3 +1,4 @@
+import { PortalQuickAccess } from "@/components/PortalQuickAccess";
 import { LatestArticles } from "@/components/LatestArticles";
 import { ContentPillars } from "@/components/ContentPillars";
 import { ClimateMetrics } from "@/components/ClimateMetrics";
@@ -23,12 +24,13 @@ export default function Home() {
   return (
     <>
       <Header locale="id" />
-      <main id="main">
+      <main id="main" className="portal-home">
         <Hero locale="id" />
         <ContentPillars locale="id" />
+        <PortalQuickAccess locale="id" />
         <LatestArticles locale="id" />
-        <ClimateMetrics locale="id" />
         <ResearchStories locale="id" />
+        <ClimateMetrics locale="id" />
         <About />
         <Facility />
         <Gallery />

@@ -108,7 +108,7 @@ tL4ndQavEi51mI38AjEAi/V3bNTIZargCyzuFJ0nN6T5U6VR5CmD1/iQMVtCnwr1
 /q4AaOeMSQ+2b1tbFfLn
 -----END CERTIFICATE-----
 )PEM";
-constexpr int SDA_PIN=21, SCL_PIN=22, DHT_PIN=4;
+constexpr int SDA_PIN=18, SCL_PIN=19, DHT_PIN=21;
 constexpr uint32_t SAMPLE_MS=2500, UPLOAD_MS=20000;
 DHT dht(DHT_PIN,DHT22);
 BH1750 lightMeter;

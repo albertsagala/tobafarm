@@ -4,6 +4,7 @@ import { ArrowUpRight, FlaskConical, Network, Presentation, Download, Graduation
 export function PortalQuickAccess({locale}:{locale:"en"|"id"}){
   const id=locale==="id", t=(en:string,ina:string)=>id?ina:en, home=id?"/id/":"/", lab=id?"/id/lab-virtual/":"/virtual-lab/", base="/virtual-lab-simulators/";
   const access=[
+    {icon:FlaskConical,title:t("Innovation Ecosystem","Ekosistem Inovasi"),desc:t("Seven platform profiles and access routes","Tujuh profil platform dan jalur akses"),href:id?"/id/ekosistem-inovasi/":"/innovation/"},
     {icon:BookOpen,title:t("Research Hub","Pusat Riset"),desc:t("Projects, evidence and publications","Proyek, bukti dan publikasi"),href:id?"/id/pusat-riset/":"/research/"},
     {icon:FlaskConical,title:t("Virtual Laboratory","Laboratorium Virtual"),desc:t("15 browser-based experiments","15 eksperimen berbasis browser"),href:lab},
     {icon:Presentation,title:"Engineering Showcase",desc:t("Six demos in 35 minutes","Enam demo dalam 35 menit"),href:base+"showcase.html"},

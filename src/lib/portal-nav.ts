@@ -25,6 +25,9 @@ export function portalGroups(locale: PortalLocale): PortalGroup[] {
       link("Research Grant Radar","Peluang hibah riset","/research-funding/")
     ]},
     {key:"innovation",label:t("Innovation","Inovasi"),links:[
+      link("Innovation Ecosystem","Ekosistem Inovasi",id?"/id/ekosistem-inovasi/":"/innovation/","Platform profiles, access and research links.","Profil platform, akses dan keterkaitan riset."),
+      link("JumaAI · restricted access","JumaAI · akses terbatas",id?"/id/ekosistem-inovasi/jumaai/":"/innovation/jumaai/"),
+      link("TaniGram · in development","TaniGram · pengembangan",id?"/id/ekosistem-inovasi/tanigram/":"/innovation/tanigram/"),
       link("Smart farming systems","Sistem pertanian cerdas",home+"#facility"),
       link("Toba AgroClimate · pilot","Toba AgroClimate · prototipe","https://kalendertanam.tobasmartfarming.com/","Experimental crop calendar and water balance.","Kalender tanam dan neraca air eksperimental."),
       link("Applied technology","Teknologi terapan",home+"#projects"),

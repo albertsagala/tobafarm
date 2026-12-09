@@ -1,4 +1,4 @@
-name: Portal V3 acceptance
+name: Portal V3.1 acceptance
 on:
   pull_request:
     branches: [main]
@@ -17,10 +17,25 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Generate dependency lock candidate
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync} from 'node:fs';
+          const old=JSON.parse(execFileSync('git',['show','HEAD:package-lock.json'],{encoding:'utf8'}));
+          const next=JSON.parse(readFileSync('package-lock.json','utf8'));
+          console.log('LOCK_ROOT '+JSON.stringify(Object.fromEntries(Object.entries(next).filter(([k])=>k!=='packages'))));
+          for(const key of new Set([...Object.keys(old.packages),...Object.keys(next.packages)])){
+            if(JSON.stringify(old.packages[key])!==JSON.stringify(next.packages[key]))console.log('LOCK_ENTRY '+JSON.stringify([key,next.packages[key]??null]));
+          }
+          NODE
       - name: Install locked dependencies
         run: npm ci
       - name: Audit production dependencies
-        run: npm audit --omit=dev --json > qa-npm-audit.json || true
+        run: |
+          npm audit --omit=dev --json > qa-npm-audit.json || true
+          node -e 'const a=require("./qa-npm-audit.json"); console.log("PRODUCTION_AUDIT",JSON.stringify(a.metadata?.vulnerabilities||a.error)); if(!a.metadata || a.metadata.vulnerabilities.critical || a.metadata.vulnerabilities.high) process.exit(1)'
       - name: Build static portal
         run: npm run build
       - name: Network engine regression
@@ -47,4 +62,5 @@ jobs:
           path: |
             qa-artifacts/
             qa-npm-audit.json
+            package-lock.json
           if-no-files-found: ignore

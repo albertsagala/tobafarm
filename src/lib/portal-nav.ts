@@ -25,6 +25,7 @@ export function portalGroups(locale: PortalLocale): PortalGroup[] {
     ]},
     {key:"innovation",label:t("Innovation","Inovasi"),links:[
       link("Smart farming systems","Sistem pertanian cerdas",home+"#facility"),
+      link("Toba AgroClimate · pilot","Toba AgroClimate · prototipe","https://kalendertanam.tobasmartfarming.com/","Experimental crop calendar and water balance.","Kalender tanam dan neraca air eksperimental."),
       link("Applied technology","Teknologi terapan",home+"#projects"),
       link("Climate & monitoring","Cuaca & monitoring",home+"#climate"),
       link("Pilot services","Layanan penerapan",id?"/id/layanan/":"/services/")

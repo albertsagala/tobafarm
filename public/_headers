@@ -1,6 +1,9 @@
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: base-uri 'self'; object-src 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
@@ -8,4 +11,5 @@
 /virtual-lab-simulators/*
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'
+  ! Content-Security-Policy
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'

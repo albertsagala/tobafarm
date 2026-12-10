@@ -25,7 +25,7 @@ const services = [
 ] as const;
 
 export default function CollaborationPage() {
-  const emailHref = `mailto:${site.email}?subject=Toba%20Smart%20Farming%20Collaboration`;
+  const emailHref = "/registration/#research-partnership";
   const schema = {"@context":"https://schema.org","@type":"Service",name:"Indoor farming research collaboration and engineering services",provider:{"@type":"ResearchOrganization",name:site.name,url:site.url},areaServed:"Indonesia",url:`${site.url}${path}`};
   return (
     <div className="min-h-screen bg-cream-soft">

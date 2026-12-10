@@ -15,7 +15,7 @@ export async function onRequestPost({request,env}){
  const name=p.name.trim(),email=p.email.trim().toLowerCase();
  if(!name||name.length>100||/[\x00-\x1f\x7f]/.test(name)||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({accepted:false},400);
  try{
- const r=await env.ACADEMY_INTEREST_DB.prepare("INSERT INTO academy_interest (name,email,program,locale,consent_version) SELECT ?1,?2,?3,?4,'2026-12-10' WHERE (SELECT COUNT(*) FROM academy_interest WHERE created_at >= datetime('now','start of day')) < 100 ON CONFLICT(email,program) DO NOTHING").bind(name,email,p.program,p.locale).run();
+ const r=await env.ACADEMY_INTEREST_DB.prepare("INSERT INTO academy_interest (name,email,program,locale,consent_version) SELECT ?,?,?,?,'2026-12-10' WHERE (SELECT COUNT(*) FROM academy_interest WHERE created_at >= datetime('now','start of day')) < 100 ON CONFLICT(email,program) DO NOTHING").bind(name,email,p.program,p.locale).run();
  if(r.success&&r.meta?.changes===1)return json({accepted:true},201);
  return json({accepted:false},429);
  }catch{return json({accepted:false},503)}

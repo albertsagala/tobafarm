@@ -6,7 +6,7 @@ const report=JSON.parse(await readFile("qa-artifacts/seo-export.json","utf8"));
 const decode=s=>s.replace(/&#(x[0-9a-f]+|\d+);/gi,(m,n)=>{const v=n[0].toLowerCase()==="x"?parseInt(n.slice(1),16):Number(n);return v>0&&v<=0x10ffff?String.fromCodePoint(v):m}).replace(/&(?:amp|quot|apos|lt|gt|nbsp);/g,m=>({"&amp;":"&","&quot;":'"',"&apos;":"'","&lt;":"<","&gt;":">","&nbsp;":" "}[m]));
 const clean=s=>decode(s.replace(/<!--[^]*?-->/g," ").replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ")).replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g,"[email omitted]").replace(/\s+/g," ").trim();
 const attr=(tag,k)=>{const m=tag.match(new RegExp('\\b'+k+'=(?:"([^"]*)"|\'([^\']*)\')','i'));return m?decode(m[1]??m[2]):""};
-const type=path=>/^(\/articles\/|\/id\/artikel\/)/.test(path)?"article":/^(\/research\/|\/id\/pusat-riset\/)/.test(path)?"research":/^(\/innovation\/|\/id\/ekosistem-inovasi\/)/.test(path)?"innovation":/virtual-lab|lab-virtual|teaching|materi-ajar/.test(path)?"education":/activities|kegiatan/.test(path)?"activity":"portal";
+const type=path=>/^(\/articles\/|\/id\/artikel\/)/.test(path)?"article":/^(\/research\/|\/id\/pusat-riset\/)/.test(path)?"research":/^(\/innovation\/|\/id\/ekosistem-inovasi\/)/.test(path)?"innovation":/virtual-lab|lab-virtual|teaching|materi-ajar|academy|akademi|workshops|workshop|resources|sumber-daya/.test(path)?"education":/activities|kegiatan/.test(path)?"activity":"portal";
 const rows=[];
 for(const entry of report.entries){
  const p=entry.path;

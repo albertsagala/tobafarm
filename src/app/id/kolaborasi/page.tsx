@@ -112,8 +112,7 @@ const engagementModes = [
 ];
 
 export default function CollaborationPage() {
-  const emailHref =
-    `mailto:${site.email}?subject=Diskusi%20Kolaborasi%20Toba%20Smart%20Farming`;
+  const emailHref = "/id/pendaftaran/#research-partnership";
 
   const serviceSchema = {
     "@context": "https://schema.org",

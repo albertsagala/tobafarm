@@ -1,0 +1,2 @@
+import type {Metadata} from "next";import {Academy} from "@/components/Academy";import {academyPath} from "@/lib/academy";
+export const metadata:Metadata={title:"TobaFarm Academy",description:"Usulan program pelatihan ESP32, IoT, jaringan dan pertanian cerdas.",alternates:{canonical:academyPath("id"),languages:{en:academyPath("en"),id:academyPath("id")}}};export default function Page(){return <Academy locale="id"/>}

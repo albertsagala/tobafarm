@@ -21,7 +21,7 @@ function debugEnabled(){try{if(new URLSearchParams(location.search).get("ga_debu
 export function startAnalytics(){
  if(!analyticsConfigured||savedChoice()!=="accepted")return false;
  if(started)return true;
- const w=window as GAWindow;
+ const w=window as unknown as GAWindow;
  debug=debugEnabled();
  w[`ga-disable-${measurementId}` as `ga-disable-${string}`]=false;
  w.dataLayer=w.dataLayer||[];
@@ -39,7 +39,7 @@ export function startAnalytics(){
  return true;
 }
 export function stopAnalytics(){
- const w=window as GAWindow;if(measurementId)w[`ga-disable-${measurementId}` as `ga-disable-${string}`]=true;
+ const w=window as unknown as GAWindow;if(measurementId)w[`ga-disable-${measurementId}` as `ga-disable-${string}`]=true;
  // Immediately stop custom collection; reload clears the tag instance.
  if(started)w.gtag?.("consent","update",denied);
 }
@@ -48,7 +48,7 @@ export function trackPage(path:string){
  const clean=safePath(path);if(lastPath===clean)return;
  const previous=lastPath?pageLocation(lastPath):safeReferrer(document.referrer);
  lastPath=clean;
- const w=window as GAWindow;
+ const w=window as unknown as GAWindow;
  const context={page_location:pageLocation(clean),page_referrer:previous,page_title:document.title.slice(0,180)};
  w.gtag?.("set",context);
  w.gtag?.("event","page_view",{...context,send_to:measurementId,...(debug?{debug_mode:true}:{})});
@@ -60,8 +60,7 @@ export function describeLink(link:HTMLAnchorElement,origin:string,source:string)
  let action=link.dataset.growthAction;
  if(!action&&same){
   if(/^\/(?:academy|id\/akademi)\/(?:esp32-iot|iot-aws|networking|smart-farming)\/$/.test(path))action="academy_interest";
-  else 
-  if(path.endsWith("/Toba-Virtual-Lab.zip"))action="offline_download";
+  else if(path.endsWith("/Toba-Virtual-Lab.zip"))action="offline_download";
   else if(path.startsWith("/virtual-lab-simulators/")||["/virtual-lab/","/id/lab-virtual/"].includes(path))action="lab_open";
   else if(["/collaboration/","/id/kolaborasi/"].includes(path))action="collaboration_open";
   else if(/^(\/articles\/|\/id\/artikel\/)/.test(path))action="article_open";
@@ -83,5 +82,5 @@ export function describeLink(link:HTMLAnchorElement,origin:string,source:string)
 export function trackLink(link:HTMLAnchorElement){
  if(savedChoice()!=="accepted"||!startAnalytics())return;
  const d=describeLink(link,location.origin,location.pathname);if(!d)return;
- (window as GAWindow).gtag?.("event",d.action,{...d.params,send_to:measurementId,transport_type:"beacon",page_location:pageLocation(location.pathname),...(debug?{debug_mode:true}:{})});
+ (window as unknown as GAWindow).gtag?.("event",d.action,{...d.params,send_to:measurementId,transport_type:"beacon",page_location:pageLocation(location.pathname),...(debug?{debug_mode:true}:{})});
 }

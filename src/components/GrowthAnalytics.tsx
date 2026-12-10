@@ -1,6 +1,6 @@
 "use client";
 import {useEffect} from "react";
-const allowed=new Set(["article_open","related_article","search_result","platform_launch","lab_open","offline_download","collaboration_open"]);
+const allowed=new Set(["article_open","related_article","search_result","platform_launch","lab_open","offline_download","collaboration_open","academy_interest"]);
 const measurementId=process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 type AnalyticsWindow=Window & {gtag?:(...args:unknown[])=>void};
 export function GrowthAnalytics(){

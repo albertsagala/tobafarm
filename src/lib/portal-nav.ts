@@ -35,6 +35,8 @@ export function portalGroups(locale: PortalLocale): PortalGroup[] {
       link("Pilot services","Layanan penerapan",id?"/id/layanan/":"/services/")
     ]},
     {key:"education",label:t("Education","Pendidikan"),links:[
+      link("TobaFarm Academy","TobaFarm Academy",id?"/id/akademi/":"/academy/","Proposed learning programmes.","Usulan program pembelajaran."),
+      link("Institutional workshops","Workshop institusi",id?"/id/workshop/":"/workshops/"),
       link("Virtual Laboratory","Laboratorium Virtual",lab,"15 interactive experiments across six fields.","15 eksperimen interaktif dalam enam bidang."),
       link("Engineering Showcase","Engineering Showcase",base+"showcase.html"),
       link("Network Lab","Lab Jaringan",base+"network-lab/index.html"),
@@ -50,6 +52,8 @@ export function portalGroups(locale: PortalLocale): PortalGroup[] {
       link("Research findings","Temuan riset",home+"#research-stories")
     ]},
     {key:"resources",label:t("Resources","Sumber daya"),links:[
+      link("Learning resources","Sumber belajar",id?"/id/sumber-daya/":"/resources/"),
+      link("Express interest","Pendaftaran minat",id?"/id/pendaftaran/":"/registration/"),
       link("Academic resources","Sumber akademik",home+"#resources"),
       link("IoT equipment","Peralatan IoT","/equipment/"),
       link("Services & training","Layanan & pelatihan",id?"/id/layanan/":"/services/"),

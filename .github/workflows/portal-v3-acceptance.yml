@@ -1,4 +1,4 @@
-name: Portal V3.1 acceptance
+name: Portal V3.5 acceptance
 on:
   pull_request:
     branches: [main]
@@ -25,6 +25,8 @@ jobs:
           node -e 'const a=require("./qa-npm-audit.json"); console.log("PRODUCTION_AUDIT",JSON.stringify(a.metadata?.vulnerabilities||a.error)); if(!a.metadata || a.metadata.vulnerabilities.critical || a.metadata.vulnerabilities.high) process.exit(1)'
       - name: Build static portal
         run: npm run build
+      - name: Academy interest API regression
+        run: node scripts/academy-interest.test.mjs
       - name: Network engine regression
         run: node public/virtual-lab-simulators/network-lab/engine.test.cjs
       - name: Install isolated browser test runner

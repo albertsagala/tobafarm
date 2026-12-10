@@ -82,6 +82,7 @@ for(const locale of ["en","id"]){
  await page.close();
 }
 await test("Academy canonical sitemap and search scope",async()=>{const xml=await readFile(resolve("out","sitemap.xml"),"utf8");for(const hub of ["/academy/","/id/akademi/"])for(const path of [hub,...academySlugs.map(s=>hub+s+"/")])assert.ok(xml.includes("<loc>https://www.tobasmartfarming.com"+path+"</loc>"),path);for(const path of ["/workshops/","/id/workshop/","/resources/","/id/sumber-daya/"])assert.ok(xml.includes("<loc>https://www.tobasmartfarming.com"+path+"</loc>"),path);for(const path of ["/registration/","/id/pendaftaran/"]){assert.ok(!xml.includes("<loc>https://www.tobasmartfarming.com"+path+"</loc>"));assert.ok(!searchIndex.records.some(r=>r.path===path))}});
+await test("Business activation free editorial pathway",async()=>{const page=await fresh(390,844);const paths=["/id/artikel/audit-log-siem-keamanan-iot/","/id/artikel/esp32-dht22-bh1750-praktikum-iot/"];await ready(page,"/id/artikel/lawful-interception-lims-keamanan-siber/");assert.ok(await page.locator('main a[href="'+paths[0]+'"]').isVisible());for(const p of paths){await ready(page,p);await noOverflow(page);assert.ok(await page.locator('main a[data-growth-action="academy_interest"]').count());assert.ok(searchIndex.records.some(r=>r.path===p));}await page.close()});
 await lab.close();await browser.close();
 console.log("Passed:",count,"Issues:",issues.length);for(const i of issues)console.error(i);
 if(issues.length)process.exitCode=1;

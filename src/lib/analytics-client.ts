@@ -23,7 +23,7 @@ export function startAnalytics(){
  if(started)return true;
  const w=window as GAWindow;
  debug=debugEnabled();
- w["ga-disable-"+measurementId]=false;
+ w[`ga-disable-${measurementId}` as `ga-disable-${string}`]=false;
  w.dataLayer=w.dataLayer||[];
  // Queue initialization synchronously before loading the external script.
  w.gtag=function(){w.dataLayer!.push(arguments)};
@@ -39,7 +39,7 @@ export function startAnalytics(){
  return true;
 }
 export function stopAnalytics(){
- const w=window as GAWindow;if(measurementId)w["ga-disable-"+measurementId]=true;
+ const w=window as GAWindow;if(measurementId)w[`ga-disable-${measurementId}` as `ga-disable-${string}`]=true;
  // Immediately stop custom collection; reload clears the tag instance.
  if(started)w.gtag?.("consent","update",denied);
 }
@@ -59,6 +59,8 @@ export function describeLink(link:HTMLAnchorElement,origin:string,source:string)
  const same=url.origin===origin,path=safePath(url.pathname);
  let action=link.dataset.growthAction;
  if(!action&&same){
+  if(/^\/(?:academy|id\/akademi)\/(?:esp32-iot|iot-aws|networking|smart-farming)\/$/.test(path))action="academy_interest";
+  else 
   if(path.endsWith("/Toba-Virtual-Lab.zip"))action="offline_download";
   else if(path.startsWith("/virtual-lab-simulators/")||["/virtual-lab/","/id/lab-virtual/"].includes(path))action="lab_open";
   else if(["/collaboration/","/id/kolaborasi/"].includes(path))action="collaboration_open";

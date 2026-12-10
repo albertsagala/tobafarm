@@ -11,7 +11,7 @@ const browser=await chromium.launch({headless:true});
 const issues=[];
 let count=0;
 async function test(name,fn){try{await fn();count++;console.log("PASS",name)}catch(e){issues.push(name+": "+e.message);console.error("FAIL",name,e.message)}}
-async function fresh(width,height){const p=await browser.newPage({viewport:{width,height}});p.setDefaultTimeout(10000);p.on("pageerror",e=>issues.push("Browser error: "+e.message));return p}
+async function fresh(width,height){const p=await browser.newPage({viewport:{width,height}});await p.addInitScript(()=>{try{localStorage.setItem("tobafarm-analytics-choice","rejected")}catch{}});p.setDefaultTimeout(10000);p.on("pageerror",e=>issues.push("Browser error: "+e.message));return p}
 async function ready(p,url){const r=await p.goto(base+url,{waitUntil:"domcontentloaded"});assert.ok(r?.ok(),"HTTP "+r?.status()+" "+url);await p.locator("main").first().waitFor();await p.evaluate(()=>document.fonts.ready);}
 async function noOverflow(p){const sizes=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:window.innerWidth}));assert.ok(sizes.scroll<=sizes.width+2,JSON.stringify(sizes))}
 for(const locale of ["en","id"]){

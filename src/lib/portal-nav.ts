@@ -43,6 +43,8 @@ export function portalGroups(locale: PortalLocale): PortalGroup[] {
       link("Supervision","Bimbingan mahasiswa",id?"/id/bimbingan/":"/supervision/")
     ]},
     {key:"insights",label:t("Insights","Wawasan"),links:[
+      link("Articles & tutorials","Artikel & tutorial",id?"/id/wawasan/":"/insights/"),
+      link("Content search","Pencarian konten",id?"/id/pencarian/":"/search/"),
       link("Latest articles","Artikel terbaru",home+"#latest-articles-title"),
       link("Technology & perspectives","Teknologi & perspektif",home+"#articles"),
       link("Research findings","Temuan riset",home+"#research-stories")

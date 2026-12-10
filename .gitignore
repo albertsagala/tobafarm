@@ -44,3 +44,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated content indexes and test evidence
+/src/generated/editorial.json
+/qa-artifacts/

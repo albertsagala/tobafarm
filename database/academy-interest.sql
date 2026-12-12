@@ -12,3 +12,8 @@ CREATE TABLE IF NOT EXISTS academy_interest (
  UNIQUE(email,program)
 );
 CREATE INDEX IF NOT EXISTS academy_interest_created_at ON academy_interest(created_at);
+
+CREATE TABLE IF NOT EXISTS academy_email_failures (
+ interest_id INTEGER PRIMARY KEY REFERENCES academy_interest(id) ON DELETE CASCADE,
+ reason TEXT NOT NULL
+);

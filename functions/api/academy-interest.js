@@ -6,28 +6,37 @@ const enabled=env=>env.ACADEMY_INTEREST_ENABLED==="true"&&!!env.ACADEMY_INTEREST
  && [env.ACADEMY_EMAIL_FROM,env.ACADEMY_EMAIL_TO].every(x=>typeof x==="string"&&/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(x));
 
 async function notify(env,id,program){
- let status="failed";
+ let status="failed",reason="network";
  try{
   const response=await fetch("https://api.cloudflare.com/client/v4/accounts/"+env.ACADEMY_CF_ACCOUNT_ID+"/email/sending/send",{
-   method:"POST",redirect:"error",signal:AbortSignal.timeout(8000),
-   headers:{Authorization:"Bearer "+env.ACADEMY_EMAIL_TOKEN,"Content-Type":"application/json"},
+   method:"POST",redirect:"error",signal:AbortSignal.timeout(16000),
+   headers:{"User-Agent":"TobaFarm-Contact/1.0",Authorization:"Bearer "+env.ACADEMY_EMAIL_TOKEN.trim(),"Content-Type":"application/json"},
    body:JSON.stringify({from:env.ACADEMY_EMAIL_FROM,to:env.ACADEMY_EMAIL_TO,
-    subject:"TobaFarm · Permintaan baru #"+id,
+    subject:"TobaFarm - Permintaan baru #"+id,
     text:"Program: "+program+"\nBuka D1 TobaFarm, tabel academy_interest, ID "+id+" untuk menindaklanjuti permintaan."})
   });
+  reason="http_"+response.status;
+  const data=await response.json();
+  if(Number.isInteger(data.errors?.[0]?.code))reason+="_"+data.errors[0].code;
   if(response.ok){
-   const data=await response.json();
    if(data.success===true){
     for(const key of ["delivered","queued"]){
-     if(data.result?.[key]?.includes(env.ACADEMY_EMAIL_TO)){status=key;break}
+     if(data.result?.[key]?.some(address=>address.toLowerCase()===env.ACADEMY_EMAIL_TO.toLowerCase())){status=key;break}
     }
    }
   }
- }catch{/* Keep visitor data and provider diagnostics out of logs. */}
+    if(data.result?.permanent_bounces?.length)reason="bounced";
+    if(data.result?.suppressed_recipients?.length)reason="suppressed";
+ }catch(e){if(e?.name==="TimeoutError")reason="timeout"}
  try{
   await env.ACADEMY_INTEREST_DB.prepare("UPDATE academy_interest SET notification_status=? WHERE id=?").bind(status,id).run();
  }catch{console.error("Academy notification status update failed")}
- if(status==="failed")console.error("Academy notification failed");
+ if(status==="failed"){
+  console.error("Academy notification failed",reason);
+  try{
+   await env.ACADEMY_INTEREST_DB.prepare("INSERT INTO academy_email_failures (interest_id,reason) VALUES (?,?)").bind(id,reason).run();
+  }catch{console.error("Academy notification diagnostics unavailable")}
+ }
 }
 export async function onRequestGet({env}){
  if(!enabled(env))return json({available:false});

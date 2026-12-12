@@ -14,3 +14,16 @@ Days 1–30: establish GA4/Search Console baseline and validate demand; prepare 
 Days 31–60: after permission and demand, agree final fee, date, refund terms, instructor and venue; run one pilot class and evaluate outcomes, costs, feedback.
 Days 61–90: decide whether to expand based on actual participation, cost, conversion and time. Maintain V3.4 resources and publish at a sustainable cadence (start with one substantive tutorial per week).
 Metrics: organic clicks, engaged sessions, academy CTA clicks (consent-gated), actual unique interest requests via private aggregate, confirmed paid participants and net contribution after costs. No personal data in analytics; click is not a lead or sale. Baseline remains unverified; do not report invented metrics.
+
+## Internal contact and email alerts
+
+For a fresh dedicated D1 database apply database/academy-interest.sql. For an existing Academy database inspect PRAGMA table_info(academy_interest) first. Only add missing columns once, using the corresponding statements below. Never apply these changes to the IoT database.
+
+```sql
+ALTER TABLE academy_interest ADD COLUMN message TEXT NOT NULL DEFAULT '' CHECK(length(message)<=1000);
+ALTER TABLE academy_interest ADD COLUMN notification_status TEXT NOT NULL DEFAULT 'pending' CHECK(notification_status IN ('pending','queued','delivered','failed'));
+```
+
+Bind ACADEMY_INTEREST_DB to the Pages project. Configure server-only ACADEMY_CF_ACCOUNT_ID and ACADEMY_EMAIL_FROM (authorized sender), encrypted ACADEMY_EMAIL_TOKEN (Cloudflare Email Sending, send permission only) and encrypted ACADEMY_EMAIL_TO (one approved recipient, verified when required by the plan). Never use NEXT_PUBLIC_ or commit addresses or tokens. See https://developers.cloudflare.com/email-service/api/send-emails/rest-api/. Enable ACADEMY_INTEREST_ENABLED=true and redeploy after testing in preview with separate bindings. Disable the flag and redeploy to suspend intake.
+
+GET availability checks configuration and schema only. Confirm email delivery with a synthetic submission and check the inbox. The notification contains the record ID and programme only. Review pending or failed rows privately in D1 daily. Queued means accepted for delivery, not proof of receipt. No automatic retries. To respond, retrieve the record by ID in the authenticated console. A second submission with the same email and programme is blocked while that record exists. Remove the synthetic row after verification. No public read endpoint.

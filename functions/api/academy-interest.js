@@ -9,7 +9,7 @@ async function notify(env,id,program){
  let status="failed",reason="network";
  try{
   const response=await fetch("https://api.cloudflare.com/client/v4/accounts/"+env.ACADEMY_CF_ACCOUNT_ID+"/email/sending/send",{
-   method:"POST",redirect:"error",signal:AbortSignal.timeout(16000),
+   method:"POST",redirect:"manual",
    headers:{"User-Agent":"TobaFarm-Contact/1.0",Authorization:"Bearer "+env.ACADEMY_EMAIL_TOKEN.trim(),"Content-Type":"application/json"},
    body:JSON.stringify({from:env.ACADEMY_EMAIL_FROM,to:env.ACADEMY_EMAIL_TO,
     subject:"TobaFarm - Permintaan baru #"+id,
@@ -27,7 +27,11 @@ async function notify(env,id,program){
   }
     if(data.result?.permanent_bounces?.length)reason="bounced";
     if(data.result?.suppressed_recipients?.length)reason="suppressed";
- }catch(e){if(e?.name==="TimeoutError")reason="timeout"}
+ }catch(e){if(reason==="network"){
+   const kind=["TypeError","RangeError","ReferenceError","Error","TimeoutError"].includes(e?.name)?e.name:"other";
+   const tag=["redirect","header","fetch","network","connection","subrequest","token","permission","internal","timeout","limit","invalid","TLS","request","DNS"].find(k=>String(e?.message).toLowerCase().includes(k.toLowerCase()));
+   reason=kind+"_"+(tag||"unknown");
+  }}
  try{
   await env.ACADEMY_INTEREST_DB.prepare("UPDATE academy_interest SET notification_status=? WHERE id=?").bind(status,id).run();
  }catch{console.error("Academy notification status update failed")}

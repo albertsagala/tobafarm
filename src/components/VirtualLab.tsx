@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -64,6 +65,7 @@ export function VirtualLab({ locale }: { locale: "en" | "id" }) {
             <h2 className="mt-2 font-sans text-2xl font-bold text-[#10243a]">ESP32 Live IoT Laboratory</h2>
             <p className="mt-2 text-base leading-7 text-[#34465a]">{t("BH1750 dan DHT22: pilih simulasi, USB lokal, atau Wi-Fi Remote. Firmware dan panduan tersedia.","BH1750 and DHT22: choose simulation, local USB or Wi-Fi Remote. Firmware and guide included.")}</p>
             <a href={urlFor(13)} className="mt-4 inline-flex rounded-lg bg-[#075b65] px-5 py-3 text-base font-semibold text-white">{t("Mulai praktikum ESP32","Start ESP32 lab")} →</a>
+            <p className="mt-4 text-base leading-7 text-[#34465a]">{t("Ingin mengajarkan cara menampilkan data sensor di Grafana?", "Teaching a class how to display sensor data in Grafana?")}{" "}<Link className="font-bold text-[#075b65] underline underline-offset-4" href={id ? "/id/workshop/monitoring-iot/" : "/workshops/iot-monitoring/"}>{t("Lihat workshop ESP32 untuk institusi", "Explore the ESP32 workshop for institutions")}</Link></p>
           </article>
           <article className="rounded-2xl border border-[#9caebf] bg-white p-5">
             <p className="text-sm font-bold uppercase tracking-wide text-[#075b65]">{t("Panduan & materi","Guides & materials")}</p>

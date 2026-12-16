@@ -1,0 +1,82 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Perjalanan Paket • TobaFarm</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:20px;background:#eff4f6;color:#112e43;font:17px/1.45 system-ui}a,small{color:#096763;font-weight:700}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(26px,4vw,38px)}nav,header{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}button,select{font:inherit;font-weight:600;border:1px solid #afc4cb;border-radius:9px;padding:9px 13px;background:white;color:inherit;cursor:pointer;max-width:100%}button:hover,button.active,#next{background:#006c67;color:white}button:disabled{opacity:.45}section,article{border-radius:16px;margin:12px 0;padding:18px;background:white}section{background:#102b40;color:white;overflow:auto;padding:10px}svg{display:block;min-width:825px;width:100%}main{display:grid;grid-template-columns:1fr 1.12fr;gap:14px}input{width:100%;accent-color:#007971}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid #dde7eb}td{font-family:monospace;overflow-wrap:anywhere}tr.changed{background:#fff0c7;color:#734000}summary{cursor:pointer;font-weight:bold;color:#006760}details{margin-top:14px}#count{margin-left:auto}#tabs button{font-size:15px}#story{min-height:76px}footer{font-size:14px;color:#385467}@media(max-width:800px){main{display:block}body{padding:10px}article{padding:12px}td{font-size:13px}button{padding:8px}#count{margin:0}}
+</style>
+<header><a href="/id/lab-virtual/#networking">← TobaFarm / Virtual Lab</a><small>JARINGAN KOMPUTER　•　15</small></header>
+<h1>Perjalanan paket web</h1>
+<nav id=tabs></nav>
+<section id=map aria-label="Topologi jaringan"></section>
+<nav><button id=reset aria-label="Kembali ke awal">↺</button><button id=prev>← Mundur</button><button id=play>▶ Putar</button><button id=next>Lanjut →</button><select aria-label="Interval putar" id=speed><option value=5000>5 detik</option><option value=2000>2 detik</option><option value=9000>9 detik</option></select><strong id=count></strong></nav>
+<input type=range min=0 value=0 id=slider aria-label="Langkah simulasi">
+<main><article aria-live=polite><small id=phase></small><h2 id=title></h2><p id=story></p><div id=extra></div><details id=quiz><summary id=question></summary><p id=answer></p></details></article>
+<article><header><b>Inspeksi header</b><small>🟨 Berubah</small></header><table><thead><tr><th>Field</th><th>Sebelumnya</th><th>Sekarang</th></tr></thead><tbody id=fields></tbody></table></article></main>
+<footer>Model ilustratif • Alamat dokumentasi, tanpa NAT atau CDN. MAC disingkat menjadi ID antarmuka. Garis putus-putus merangkum beberapa hop. Gunakan ← → untuk melangkah atau geser peta pada layar kecil.
+<details><summary>Asumsi dan referensi</summary>Klien sudah memiliki IPv4 /24 dari DHCP. Resolver berada di LAN. Cache ARP gateway kosong, tetangga lainnya sudah dikenal. Semua link memakai Ethernet. MPLS memakai satu label, TTL uniform dan pop di egress. Leaf serta spine melakukan routing. Jalur balik diasumsikan simetris dengan label terpisah. TLS 1.3 dan HTTP/1.1 disederhanakan. Teks HTTP ditampilkan dari sisi aplikasi. Rujukan IETF <span id=refs></span></details></footer>
+<script>
+const $=id=>document.getElementById(id)
+$('refs').innerHTML=[3031,3443,7938,8446,9112].map(n=>'<a href="https://www.rfc-editor.org/rfc/rfc'+n+'">RFC '+n+'</a>').join(' · ')
+const names=['Laptop','Gateway','PE 1','P 1','P 2','PE 2','Leaf A','Spine 1','Leaf B','Web','DNS','Spine 2']
+const xy=names.map((_,i)=>i===10?[65,175]:i===11?[786,175]:[65+i*103,i===7?65:100])
+const phases=['LAN & DNS','TCP & TLS','Permintaan','MPLS','Data center','Respons']
+const qa=[
+['Mengapa MAC tujuan bukan MAC server?','Server berada di luar subnet. Klien mengirim frame ke gateway lokal.'],
+['Apakah SYN sudah membawa GET?','Belum. Pada skenario ini TCP dibentuk dahulu, lalu TLS mengamankan sesi.'],
+['Apa yang diganti gateway?','Kedua alamat Ethernet dan TTL berubah. Pasangan IP serta port tetap.'],
+['Apa yang dibaca router P?','Label teratas untuk memilih operasi dan next hop. Label hanya bermakna lokal.'],
+['Apakah dua spine menerima salinan paket?','Tidak. ECMP memilih satu jalur untuk aliran ini agar urutan paket terjaga.'],
+['Apakah label balik harus sama?','Tidak. LSP searah. Jalur balik memakai pemetaan label sendiri.']]
+let steps=[],i=0,timer,spine=7
+const C='192.0.2.10',S='203.0.113.8',D='192.0.2.53',G='192.0.2.1'
+function add(p,a,b,t,d,data){steps.push({p,a,b,t,d,data})}
+function build(){
+steps=[]
+for(let r of [0,1]){
+add(0,r?10:0,r?0:10,r?'DNS • A record':'DNS • Query',r?'Resolver lokal mengembalikan alamat contoh '+S+'.':'Browser meminta alamat IPv4 tobasmartfarming.com ke resolver di subnet yang sama.',[r?'DNS':'PC',r?'PC':'DNS',r?D:C,r?C:D,64,null,null,r?'53 → 53100':'53100 → 53','UDP'])
+}
+add(0,0,1,'ARP • Request','Server di luar /24. Laptop menyiarkan pertanyaan “Siapa pemilik '+G+'?” pada LAN. Peta menyorot gateway yang akan menjawab.',['PC','Broadcast',null,null,null,null,null,null,'ARP'])
+add(0,1,0,'ARP • Reply','Gateway mengirim MAC antarmuka lokalnya. ARP tidak memakai header IP atau port.',['GW-L','PC',null,null,null,null,null,null,'ARP'])
+for(let [r,t,d] of [[0,'SYN','Laptop membuka koneksi TCP ke port 443.'],[1,'SYN + ACK','Server menyetujui koneksi dan mengakui SYN klien.'],[0,'ACK','Klien mengakui SYN server. Koneksi TCP terbentuk.'],[0,'ClientHello','Klien menawarkan parameter TLS dan key share.'],[1,'ServerHello + autentikasi','Server memilih parameter dan mengirim bukti identitas. Klien memeriksa sertifikat dan nama host.'],[0,'Finished','Klien menyelesaikan handshake TLS. Data aplikasi berikutnya terenkripsi.']]){
+add(1,r?9:0,r?0:9,t,d+' Tampilan ringkas pada link pertama pengirim.',[r?'WEB':'PC',r?'LB-S':'GW-L',r?S:C,r?C:S,64,null,null,r?'443 → 51000':'51000 → 443','TCP'])}
+let mac=['PC GW-L','GW-W E1-C','E1-P P1-L','P1-R P2-L','P2-R E2-P','E2-D LA-E','LA-'+(spine===7?1:2)+' S' + (spine===7?1:2) + '-A','S' + (spine===7?1:2) + '-B LB-'+(spine===7?1:2),'LB-S WEB']
+for(let r of [0,1]){
+let path=[0,1,2,3,4,5,6,spine,8,9];if(r)path.reverse()
+let last
+for(let j=0;j<9;j++){
+let a=path[j],b=path[j+1],k=r?8-j:j,l=(r?[87,62,41]:[20,35,47])[k-2]??null,op=l?last?'SWAP '+last+' → '+l:'PUSH '+l:last?'POP '+last:''
+let t=op||(!j?r?'HTTP 200 OK':'GET / HTTP/1.1':names[a]+' → '+names[b])
+let d=op?(l?last?'Label masuk menentukan label keluar. IP bagian dalam tetap.':'Ingress mengelompokkan paket ke FEC tujuan dan menambahkan label di antara Ethernet dan IPv4.':'Egress menghapus label terakhir dan meneruskan paket IPv4 dengan TTL yang sudah disesuaikan.'):!j?r?'Server mengirim HTML terenkripsi. Arah IP dan port kini berbalik.':'Browser mengenkripsi permintaan dengan TLS. TCP membawa data ke port 443.':a===1?'Gateway mengganti frame Ethernet dan mengurangi TTL satu. IP tujuan tetap sama.':a===6||a===8?'Leaf meneruskan paket melalui fabric atau ke perangkat yang terhubung langsung. ECMP memilih satu spine untuk aliran ini.':'Spine meneruskan paket menuju leaf di rak tujuan.'
+if(j===8)d+=r?' Laptop memeriksa dan mendekripsi data. Browser membaca HTML dan merender halaman.':' Server membuka frame, memproses IP dan TCP, lalu mendekripsi GET.'
+let m=mac[k].split(' ');if(r)m.reverse()
+add(r?5:j<2?2:j<6?3:4,a,b,t,d,[...m,r?S:C,r?C:S,l?(r?60:62):64-j,l,l?64-j:null,r?'443 → 51000':'51000 → 443','TCP / TLS'])
+last=l
+}}
+}
+function draw(){
+let s=steps[i],old=steps[i-1],{a,b,p}=s
+$('slider').max=steps.length-1;$('slider').value=i
+$('count').textContent=(i+1)+' / '+steps.length
+$('prev').disabled=!i;$('next').disabled=i===steps.length-1
+$('phase').textContent=phases[p]+'　/　'+names[a]+' → '+names[b]
+$('title').textContent=s.t;$('story').textContent=s.d
+$('quiz').open=false;[$('question').textContent,$('answer').textContent]=qa[p]
+$('fields').innerHTML=['MAC asal','MAC tujuan','IPv4 asal','IPv4 tujuan','TTL IP','Label','TTL MPLS','Port','Protokol'].map((f,n)=>'<tr class="'+(old&&old.data[n]!==s.data[n]?'changed':'')+'"><th>'+f+'</th><td>'+(old?.data[n]??'–')+'</td><td><b>'+(s.data[n]??'–')+'</b></td></tr>').join('')
+$('extra').innerHTML=p===3||p===5&&s.t.match(/PUSH|SWAP|POP/)?'<b>LSP　'+(p===3?'PE 1 → P 1 → P 2 → PE 2':'PE 2 → P 2 → P 1 → PE 1')+'</b><br>'+(p===3?'Push 20 · Swap 35 · Swap 47 · Pop':'Push 87 · Swap 62 · Swap 41 · Pop'):p===4?'<button id=route>Uji jalur via Spine '+(spine===7?2:1)+'</button>':''
+if($('route'))$('route').onclick=()=>{spine=spine===7?11:7;build();go(i)}
+Array.from($('tabs').children).forEach((e,n)=>e.className=n===p?'active':'')
+let line=(x,y,on=false)=>'<path d="M'+xy[x]+' L'+xy[y]+'" stroke="'+(on?'#ffd36b':'#58748b')+'" stroke-width="'+(on?5:3)+'" '+(on&&p===1?'stroke-dasharray="9 6"':'')+'/>'
+$('map').innerHTML='<svg viewBox="0 0 1060 208" text-anchor="middle" fill="white" font-size="16"><g fill="#81dcd1" font-weight="bold"><text x="116" y="23">KAMPUS</text><text x="425" y="23">BACKBONE MPLS</text><text x="840" y="23">DATA CENTER</text></g>'+names.slice(0,9).map((_,n)=>line(n,n+1)).join('')+line(0,10)+line(6,11)+line(11,8)+line(a,b,true)+names.map((v,n)=>'<g transform="translate('+xy[n]+')"><rect x="-43" y="-19" width="86" height="38" rx="10" stroke="'+(n===a||n===b?'#ffd36b':'#799aaa')+'" fill="'+(n===a?'#006c67':n===b?'#875016':'#1b4059')+'"/><text y="6">'+v+'</text></g>').join('')+'<circle r="8" fill="#ffd36b" stroke="#172e43"><animateMotion dur="'+(p===1?1.9:1.4)+'s" repeatCount="indefinite" path="M'+xy[a]+' L'+xy[b]+'"/></circle><text x="418" y="179" fill="#ffd36b">'+names[a]+' → '+names[b]+'　·　'+s.t+'</text></svg>'
+if(innerWidth<860)$('map').scrollLeft=(xy[a][0]+xy[b][0])/2*825/1060-$('map').clientWidth/2
+if($('next').disabled)stopPlay()
+}
+function stopPlay(){clearInterval(timer);timer=null;$('play').textContent='▶ Putar'}
+function go(n){stopPlay();i=Math.max(0,Math.min(n,steps.length-1));draw()}
+function start(){if(i===steps.length-1)go(0);$('play').textContent='Ⅱ Jeda';timer=setInterval(()=>{i++;draw()},+$('speed').value)}
+build()
+phases.forEach((v,n)=>{let e=document.createElement('button');e.textContent=v;e.onclick=()=>go(steps.findIndex(s=>s.p===n));$('tabs').append(e)})
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('reset').onclick=()=>go(0)
+$('play').onclick=()=>timer?stopPlay():start()
+$('speed').onchange=()=>{if(timer){stopPlay();start()}}
+$('slider').oninput=e=>go(+e.target.value)
+document.onkeydown=e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))go(i+(e.key==='ArrowRight'?1:-1))}
+draw()
+</script></html>

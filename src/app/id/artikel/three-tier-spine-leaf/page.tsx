@@ -4,7 +4,7 @@ export const metadata: Metadata = {
  title: "Three-Tier vs Spine–Leaf: Evolusi Arsitektur Data Center | TobaFarm",
  description: "Analisis teknis three-tier dan spine–leaf: sejarah, trafik east–west, ECMP, perhitungan oversubscription, kegagalan spine, dan koeksistensi di jaringan kampus.",
  alternates: { canonical: "https://www.tobasmartfarming.com/id/artikel/three-tier-spine-leaf/" },
- openGraph: { publishedTime: "2026-12-17T00:00:00+07:00" }
+ openGraph: { type: "article", publishedTime: "2026-12-17T00:00:00+07:00" }
 };
 function Diagram({kind}:{kind:"three"|"leaf"}) {
  const three=kind==="three";

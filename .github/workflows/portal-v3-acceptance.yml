@@ -23,7 +23,9 @@ jobs:
         run: |
           npm audit --omit=dev --json > qa-npm-audit.json || true
           node -e 'const a=require("./qa-npm-audit.json"); console.log("PRODUCTION_AUDIT",JSON.stringify(a.metadata?.vulnerabilities||a.error)); if(!a.metadata || a.metadata.vulnerabilities.critical || a.metadata.vulnerabilities.high) process.exit(1)'
-      - name: Build static portal
+      - name: Build static portal (isolated analytics test ID)
+        env:
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: G-TESTONLY01
         run: npm run build
       - name: Academy interest API regression
         run: node scripts/academy-interest.test.mjs
@@ -43,6 +45,7 @@ jobs:
             sleep 1
           done
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/tobafarm-qa/node_modules/playwright" node scripts/portal-qa.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/tobafarm-qa/node_modules/playwright" node scripts/analytics-qa.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v6

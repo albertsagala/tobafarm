@@ -27,7 +27,7 @@ export function StationLatest({locale}:{locale:"id"|"en"}) {
       if(busy || document.hidden) return;
       busy=true;
       try{
-        const r=await fetch("/api/itdel-weather",{cache:"no-store",signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)])});
+        const r=await fetch("https://kalendertanam.tobasmartfarming.com/api/itdel-weather",{cache:"no-store",signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)])});
         if(!r.ok) throw Error();
         const s:Sample=await r.json();
         if(!Number.isInteger(s.time)||!Number.isInteger(s.now)) throw Error();

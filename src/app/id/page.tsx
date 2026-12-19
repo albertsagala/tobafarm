@@ -1,3 +1,4 @@
+import { StationLatest } from "@/components/StationLatest";
 import { PortalQuickAccess } from "@/components/PortalQuickAccess";
 import { LatestArticles } from "@/components/LatestArticles";
 import { ContentPillars } from "@/components/ContentPillars";
@@ -26,6 +27,7 @@ export default function Home() {
       <Header locale="id" />
       <main id="main" className="portal-home">
         <Hero locale="id" />
+        <StationLatest locale="id" />
         <ContentPillars locale="id" />
         <PortalQuickAccess locale="id" />
         <LatestArticles locale="id" />

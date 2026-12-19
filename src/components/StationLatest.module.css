@@ -1,0 +1,25 @@
+.shell{padding:clamp(24px,4vw,56px) 5%;background:#f0f5f5;scroll-margin-top:96px}
+.card{max-width:1216px;margin:auto;display:grid;grid-template-columns:40% 60%;border-radius:24px;overflow:hidden;background:white;box-shadow:0 10px 34px #14334b12;border:1px solid #d5e3e5}
+.info{background:linear-gradient(140deg,#102b43,#075b60);color:white;position:relative;padding:clamp(25px,3.1vw,48px);padding-bottom:100px}
+.info>svg{width:100%;height:90px;position:absolute;bottom:0;left:0;pointer-events:none}
+.eyebrow,.info a,.stamp,.readings th div{display:flex;align-items:center;gap:10px}
+.eyebrow,.readings thead th{font:700 12px/1.45 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#abead9}
+.info h2{font-size:clamp(32px,3.1vw,48px);line-height:1.12;color:white;margin:20px 0 8px;letter-spacing:-.03em}
+.info p{color:#d7edef;font-size:15px;line-height:1.55}
+.info a{color:#fff;width:fit-content;margin-top:24px;font-size:15px;font-weight:700;border-bottom:1px solid #86d6bc;padding-bottom:4px}
+.info a:hover{color:#a6ffe3}
+.stamp{margin:26px 0 10px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
+.stamp span{border-radius:30px;padding:5px 12px;font-weight:700;color:#ffe8ac;background:#654b23}
+.stamp span[data-live=true]{background:#bcf5dc;color:#06493d}
+.stamp span:before{content:"";display:inline-block;height:8px;width:8px;border-radius:50%;background:currentColor;margin-right:7px}
+.readings{padding:26px clamp(20px,3vw,44px);color:#102b43;min-width:0}
+.readings table{width:100%;border-collapse:collapse}
+.readings th{text-align:left;font-size:16px;font-weight:500}
+.readings thead th{padding-bottom:10px;color:#516976}
+.readings th:last-child,.readings td{text-align:right}
+.readings tr{border-bottom:1px solid #e0ebeb}
+.readings th svg{flex:none}
+.readings td{padding:8px 0;font-size:21px;line-height:1.55;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.readings small{display:inline-block;min-width:48px;font-size:14px;color:#47646e;font-weight:500;text-align:left;padding-left:4px}
+.readings p{font-size:13px;line-height:1.5;margin-top:14px;color:#516976}
+@media(max-width:800px){.card{grid-template-columns:minmax(0,1fr)}.info{padding:24px 20px 62px}.info>svg{height:56px}.stamp,.info h2,.info a{margin-top:14px}.readings{padding:20px 16px}.readings th{font-size:14px}.readings thead th{font-size:10px}.readings td{font-size:18px}.readings small{min-width:0;font-size:12px}.readings th div{gap:6px}.shell{padding:22px 3%}}

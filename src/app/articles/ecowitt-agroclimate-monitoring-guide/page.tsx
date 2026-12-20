@@ -21,13 +21,13 @@ export default function Page() {
     <h1 className="mt-3 text-4xl font-bold tracking-tight">Building a Real-Time Agroclimate Monitoring System with Ecowitt</h1>
     <p className="mt-5 text-lg">A practical, reproducible workflow from field sensors to an agricultural climate dashboard.</p>
     <p className="mt-4 text-sm">Published December 20, 2026 · Equipment examples are not a verified inventory of the deployed TobaFarm station.</p>
-    <article className="prose prose-slate mt-10 max-w-none">
+    <div className="mt-8 flex flex-wrap gap-3"><a className="inline-block rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white underline" href="https://kalendertanam.tobasmartfarming.com/" target="_blank" rel="noopener noreferrer">Open Live TobaFarm Agroclimate / Kalender Tanam ↗</a><a className="inline-block rounded-lg border border-emerald-700 px-5 py-3 font-semibold text-emerald-700 underline" href="#ecowitt-equipment">Browse Ecowitt Equipment & Amazon Links ↓</a></div><article className="prose prose-slate mt-10 max-w-none">
       <h2>1. Start with the agricultural questions</h2>
       <p>Before purchasing sensors, decide which decisions the measurements should support: rainfall monitoring, planting windows, heat exposure, or irrigation planning. Record temperature (°C), relative humidity (%), rainfall accumulation (mm), rainfall rate (mm/h), wind and solar radiation where supported.</p>
-      <h2>2. Choose compatible equipment</h2>
+      <h2 id="ecowitt-equipment">2. Choose compatible equipment — Amazon buying links</h2>
       <p>A typical Ecowitt architecture consists of an outdoor sensor, a compatible network gateway, reliable power and connectivity, and a server or cloud endpoint. Verify radio frequency, supported sensor models, mounting accessories and regional availability before purchasing.</p>
-      <ul>{products.map(p=><li key={p.name}><strong>{p.name}:</strong> {p.detail} <a href={affiliate(p.query)} target="_blank" rel="sponsored nofollow noopener noreferrer">Find on Amazon</a>.</li>)}</ul>
-      <p className="text-sm"><strong>Affiliate disclosure:</strong> As an Amazon Associate, TobaFarm may earn from qualifying purchases made through eligible links, at no additional cost to you.</p>
+      <div className="my-6 grid gap-4">{products.map(p=><div key={p.name} className="rounded-xl border border-slate-300 p-5"><h3 className="mt-0 text-lg font-semibold">{p.name}</h3><p>{p.detail}</p><a className="inline-block rounded-lg bg-amber-500 px-4 py-3 font-semibold text-slate-950 underline" href={affiliate(p.query)} target="_blank" rel="sponsored nofollow noopener noreferrer">View this Ecowitt product on Amazon ↗</a></div>)}</div>
+      <p className="text-sm"><strong>Affiliate disclosure:</strong> This page contains Amazon affiliate links. If the tracking ID belongs to an approved Amazon Associates account, qualifying purchases may earn TobaFarm a commission at no additional cost to you.</p>
       <h2>3. Install the weather station</h2>
       <p>Mount the sensor in an unobstructed location, away from walls, roofs and heat exhausts. Follow the manufacturer's instructions for height, orientation, leveling and rain-sensing requirements. Document the coordinates, mounting height, installation date and nearby obstructions for future interpretation.</p>
       <h2>4. Pair the sensor and configure the gateway</h2>

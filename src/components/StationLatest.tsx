@@ -12,7 +12,7 @@ const fields = [
   ["wind","Kecepatan angin","Wind speed","m/s",2,Wind,"#287361"],
   ["radiation","Radiasi surya","Solar irradiance","W/m²",2,Sun,"#a76605"]
 ] as const;
-type Sample={time:number;now:number;rainRate15?:number|null;rain15?:number|null;rain60?:number|null;rainPeak15?:number|null;rainCoverage24?:number|null} & Record<typeof fields[number][0],number|null>;
+type Sample={time:number;now:number;rainSeries24?:[number,number|null][];rainWetMinutes24?:number|null;rainObservedMinutes24?:number;rainOnsets24?:number|null;rainVeryHeavyWindows24?:number;humidMinutes60?:number|null;rainRate15?:number|null;rain15?:number|null;rain60?:number|null;rainPeak15?:number|null;rainCoverage24?:number|null} & Record<typeof fields[number][0],number|null>;
 
 export function StationLatest({locale}:{locale:"id"|"en"}) {
   const id=locale==="id";
@@ -55,6 +55,9 @@ export function StationLatest({locale}:{locale:"id"|"en"}) {
     return levels[v===0?0:v<(hourly?1:.5)?1:v<(hourly?5:20)?2:v<(hourly?10:50)?3:v<(hourly?20:100)?4:hourly||v<=150?5:6];
   };
   const metrics=[ [id?"Intensitas rata-rata 15 menit":"15-min mean rain rate",rate,"mm/h"],[id?"Hujan 15 menit":"Rain last 15 min",live?sample?.rain15:null,"mm"],[id?"Hujan 60 menit":"Rain last 60 min",live?sample?.rain60:null,"mm"],[id?"Puncak intensitas teramati hari ini (15 menit)":"Observed peak today (15 min)",live?sample?.rainPeak15:null,"mm/h"],[id?"Kelengkapan data hujan 24 jam":"24h rain data coverage",live?sample?.rainCoverage24:null,"%"],[id?"Volume hujan per hektare":"Rain volume per hectare",daily==null?null:daily*10000,"L/ha"]] as const;
+  const series=live?(sample?.rainSeries24??[]):[];
+  const maxRate=Math.max(20,...series.map(p=>p[1]??0));
+  const humid=live?sample?.humidMinutes60:null;
   const time=sample?new Date(sample.time*1000):null;
   return <section id="ecowitt" className={styles.shell} aria-labelledby="station-title">
     <div className={styles.card}>
@@ -89,6 +92,18 @@ export function StationLatest({locale}:{locale:"id"|"en"}) {
         <table aria-label={id?"Analisis hujan":"Rain analytics"}><tbody>{metrics.map(([label,value,unit])=><tr key={label}><th scope="row">{label}</th><td>{value==null||!Number.isFinite(value)?"—":<>{value.toLocaleString(lang,{maximumFractionDigits:2})} <small>{unit}</small></>}</td></tr>)}</tbody></table>
         <p>{id?"Intensitas merupakan estimasi rata-rata 15 menit, bukan laju sesaat. Jendela yang tidak lengkap atau melewati reset tengah malam tidak dihitung.":"Rate is a 15-minute mean estimate, not instantaneous. Incomplete windows or midnight resets are excluded."}</p>
         <p>{rate!=null&&rate>=10?(id?"Waspadai limpasan dan genangan; periksa drainase.":"Check drainage and potential runoff."):(id?"Evaluasi kebutuhan irigasi berdasarkan kelembapan tanah dan neraca air.":"Assess irrigation needs using soil moisture and water balance.")}</p>
+        <h3>{id?"Intensitas hujan 24 jam":"24-hour rainfall intensity"}</h3>
+        <svg viewBox="0 0 480 150" width="100%" role="img" aria-label={id?"Grafik intensitas hujan":"Rain intensity chart"}>
+          {[0,10,20,maxRate].filter((v,i,a)=>a.indexOf(v)===i).map(v=><g key={v}><line x1="42" x2="470" y1={120-v/maxRate*100} y2={120-v/maxRate*100} stroke="#cbd5e1"/><text x="36" y={124-v/maxRate*100} textAnchor="end" fontSize="10" fill="#334155">{v.toFixed(0)}</text></g>)}
+          {series.map(([t,v],i)=>v==null?<rect key={t} x={42+i*428/Math.max(1,series.length)} y="115" width={428/Math.max(1,series.length)} height="5" fill="#94a3b8"/>:<rect key={t} x={42+i*428/Math.max(1,series.length)} y={120-v/maxRate*100} width={Math.max(1,428/Math.max(1,series.length)-1)} height={Math.max(1,v/maxRate*100)} fill={v>=20?"#b91c1c":v>=10?"#d97706":"#087f8c"}/>)}
+          <text x="42" y="140" fontSize="10" fill="#334155">−24 h</text><text x="470" y="140" textAnchor="end" fontSize="10" fill="#334155">WIB</text>
+        </svg>
+        <p>{id?"mm/jam · abu-abu: data hilang · merah: ≥20 mm/jam":"mm/h · grey: missing · red: ≥20 mm/h"}</p>
+        <p>{id?"Menit dengan kenaikan hujan teramati":"Observed minutes with rain increase"}: <b>{live?sample?.rainWetMinutes24??"—":"—"}</b> / {live?sample?.rainObservedMinutes24??"—":"—"} {id?"menit valid":"valid minutes"}</p>
+        <p>{id?"Awal hujan teramati setelah menit kering":"Observed rain onsets after dry minute"}: <b>{live?sample?.rainOnsets24??"—":"—"}</b> · {id?"Interval sangat lebat":"Very heavy intervals"}: <b>{live?sample?.rainVeryHeavyWindows24??"—":"—"}</b></p>
+        <h3>{id?"Indikator kondisi lembap":"Humid-condition indicator"}</h3>
+        <p>{humid==null?(id?"Data satu jam belum lengkap.":"Incomplete hourly data."):humid>=45?(id?"Kondisi lembap berkepanjangan; periksa kebasahan daun dan ventilasi.":"Persistent humid conditions; check leaf wetness and ventilation."):(id?"Ambang kelembapan berkepanjangan belum tercapai.":"Persistent humidity threshold not reached.")}</p>
+        <p>{id?"RH ≥90% dan VPD ≤0,2 kPa; ambang 45 dari 60 menit adalah heuristik, bukan prediksi penyakit.":"RH ≥90% and VPD ≤0.2 kPa; 45 of 60 minutes is a heuristic, not a disease prediction."}</p>
         <p>{id?"VPD dihitung dari suhu dan kelembapan. Hujan terakumulasi sejak 00.00 WIB. Tanda — berarti data belum tersedia.":"VPD is derived from temperature and humidity. Rain totals start at midnight WIB. A dash indicates missing data."}</p>
       </div>
     </div>

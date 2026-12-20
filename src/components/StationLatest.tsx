@@ -12,7 +12,7 @@ const fields = [
   ["wind","Kecepatan angin","Wind speed","m/s",2,Wind,"#287361"],
   ["radiation","Radiasi surya","Solar irradiance","W/m²",2,Sun,"#a76605"]
 ] as const;
-type Sample={time:number;now:number} & Record<typeof fields[number][0],number|null>;
+type Sample={time:number;now:number;rainRate15?:number|null;rain15?:number|null;rain60?:number|null;rainPeak15?:number|null;rainCoverage24?:number|null} & Record<typeof fields[number][0],number|null>;
 
 export function StationLatest({locale}:{locale:"id"|"en"}) {
   const id=locale==="id";
@@ -47,6 +47,14 @@ export function StationLatest({locale}:{locale:"id"|"en"}) {
   const stale=sample && now-sample.time>300;
   const live=!!sample&&!stale&&!failed;
   const status=failed?(id?"Koneksi terganggu":"Update failed"):!sample?(id?"Memuat":"Loading"):stale?(id?"Data terlambat":"Delayed"):(id?"Terkini":"Live");
+  const rate=live?sample?.rainRate15:null;
+  const daily=live?sample?.rain:null;
+  const category=(v:number|null|undefined,hourly:boolean)=>{
+    if(v==null||!Number.isFinite(v)||v<0)return "—";
+    const levels=id?["Tidak hujan","Sangat ringan","Ringan","Sedang","Lebat","Sangat lebat","Ekstrem"]:["No rain","Very light","Light","Moderate","Heavy","Very heavy","Extreme"];
+    return levels[v===0?0:v<(hourly?1:.5)?1:v<(hourly?5:20)?2:v<(hourly?10:50)?3:v<(hourly?20:100)?4:hourly||v<=150?5:6];
+  };
+  const metrics=[ [id?"Intensitas rata-rata 15 menit":"15-min mean rain rate",rate,"mm/h"],[id?"Hujan 15 menit":"Rain last 15 min",live?sample?.rain15:null,"mm"],[id?"Hujan 60 menit":"Rain last 60 min",live?sample?.rain60:null,"mm"],[id?"Puncak intensitas teramati hari ini (15 menit)":"Observed peak today (15 min)",live?sample?.rainPeak15:null,"mm/h"],[id?"Kelengkapan data hujan 24 jam":"24h rain data coverage",live?sample?.rainCoverage24:null,"%"],[id?"Volume hujan per hektare":"Rain volume per hectare",daily==null?null:daily*10000,"L/ha"]] as const;
   const time=sample?new Date(sample.time*1000):null;
   return <section id="ecowitt" className={styles.shell} aria-labelledby="station-title">
     <div className={styles.card}>
@@ -76,6 +84,11 @@ export function StationLatest({locale}:{locale:"id"|"en"}) {
               <td>{v==null?"—":<>{v.toLocaleString(lang,{maximumFractionDigits:precision})} <small>{unit}</small></>}</td></tr>;
           })}</tbody>
         </table>
+        <h3>{id?"Analisis intensitas hujan":"Rainfall intelligence"}</h3>
+        <p>{id?"Kategori harian":"Daily category"}: <b>{category(daily,false)}</b> · {id?"Intensitas 15 menit":"15-min intensity"}: <b>{category(rate,true)}</b></p>
+        <table aria-label={id?"Analisis hujan":"Rain analytics"}><tbody>{metrics.map(([label,value,unit])=><tr key={label}><th scope="row">{label}</th><td>{value==null||!Number.isFinite(value)?"—":<>{value.toLocaleString(lang,{maximumFractionDigits:2})} <small>{unit}</small></>}</td></tr>)}</tbody></table>
+        <p>{id?"Intensitas merupakan estimasi rata-rata 15 menit, bukan laju sesaat. Jendela yang tidak lengkap atau melewati reset tengah malam tidak dihitung.":"Rate is a 15-minute mean estimate, not instantaneous. Incomplete windows or midnight resets are excluded."}</p>
+        <p>{rate!=null&&rate>=10?(id?"Waspadai limpasan dan genangan; periksa drainase.":"Check drainage and potential runoff."):(id?"Evaluasi kebutuhan irigasi berdasarkan kelembapan tanah dan neraca air.":"Assess irrigation needs using soil moisture and water balance.")}</p>
         <p>{id?"VPD dihitung dari suhu dan kelembapan. Hujan terakumulasi sejak 00.00 WIB. Tanda — berarti data belum tersedia.":"VPD is derived from temperature and humidity. Rain totals start at midnight WIB. A dash indicates missing data."}</p>
       </div>
     </div>

@@ -100,7 +100,8 @@ export function StationLatest({locale}:{locale:"id"|"en"}) {
         </svg>
         <p>{id?"mm/jam · abu-abu: data hilang · merah: ≥20 mm/jam":"mm/h · grey: missing · red: ≥20 mm/h"}</p>
         <p>{id?"Menit dengan kenaikan hujan teramati":"Observed minutes with rain increase"}: <b>{live?sample?.rainWetMinutes24??"—":"—"}</b> / {live?sample?.rainObservedMinutes24??"—":"—"} {id?"menit valid":"valid minutes"}</p>
-        <p>{id?"Awal hujan teramati setelah menit kering":"Observed rain onsets after dry minute"}: <b>{live?sample?.rainOnsets24??"—":"—"}</b> · {id?"Interval sangat lebat":"Very heavy intervals"}: <b>{live?sample?.rainVeryHeavyWindows24??"—":"—"}</b></p>
+        <p>{id?"Transisi kenaikan rain counter":"Rain counter increase transitions"}: <b>{live?sample?.rainOnsets24??"—":"—"}</b> · {id?"Interval sangat lebat":"Very heavy intervals"}: <b>{live?sample?.rainVeryHeavyWindows24??"—":"—"}</b></p>
+        <p>{id?"Transisi counter bukan jumlah kejadian hujan terpisah; sensor mencatat kenaikan diskret.":"Counter transitions are not separate rain events; the gauge records discrete increments."}</p>
         <h3>{id?"Indikator kondisi lembap":"Humid-condition indicator"}</h3>
         <p>{humid==null?(id?"Data satu jam belum lengkap.":"Incomplete hourly data."):humid>=45?(id?"Kondisi lembap berkepanjangan; periksa kebasahan daun dan ventilasi.":"Persistent humid conditions; check leaf wetness and ventilation."):(id?"Ambang kelembapan berkepanjangan belum tercapai.":"Persistent humidity threshold not reached.")}</p>
         <p>{id?"RH ≥90% dan VPD ≤0,2 kPa; ambang 45 dari 60 menit adalah heuristik, bukan prediksi penyakit.":"RH ≥90% and VPD ≤0.2 kPa; 45 of 60 minutes is a heuristic, not a disease prediction."}</p>

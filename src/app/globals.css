@@ -139,3 +139,67 @@ header a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Header must not cover the news heading when navigating to its fragment. */
 #latest-articles-title { scroll-margin-top: 12px; }
+
+
+/* Seasonal greeting ticker — positioned below the fixed portal navigation. */
+.holiday-ticker {
+  position: fixed;
+  z-index: 69;
+  top: 72px;
+  left: 0;
+  right: 0;
+  height: 36px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(211, 164, 59, 0.55);
+  background: #102b43;
+  color: #f5ead0;
+}
+.holiday-ticker__viewport {
+  width: 100%;
+  overflow: hidden;
+}
+.holiday-ticker__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  white-space: nowrap;
+  animation: tobafarm-holiday-marquee 38s linear infinite;
+}
+.holiday-ticker__track span {
+  padding-right: 2.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.holiday-ticker__track .holiday-ticker__star {
+  padding-right: 2.5rem;
+  color: #d3a43b;
+}
+.holiday-ticker:hover .holiday-ticker__track,
+.holiday-ticker:focus-within .holiday-ticker__track {
+  animation-play-state: paused;
+}
+@keyframes tobafarm-holiday-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (min-width: 1024px) {
+  .holiday-ticker { top: 108px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-ticker__track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+  .holiday-ticker__track span:nth-of-type(n + 2) {
+    display: none;
+  }
+  .holiday-ticker__track span:first-child {
+    padding: 0 0.75rem;
+  }
+}

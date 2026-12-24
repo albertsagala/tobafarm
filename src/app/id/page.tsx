@@ -12,6 +12,7 @@ import { Facility } from "@/components/Facility";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Header } from "@/components/Header";
+import { SeasonalTicker } from "@/components/SeasonalTicker";
 import { Hero } from "@/components/Hero";
 import { Research } from "@/components/Research";
 
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <>
       <Header locale="id" />
+      <SeasonalTicker locale="id" />
       <main id="main" className="portal-home">
         <Hero locale="id" />
         <StationLatest locale="id" />

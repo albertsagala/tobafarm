@@ -10,6 +10,7 @@ import Link from "next/link";
 import { Activity, BrainCircuit, Database, Radio, Settings2 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { SeasonalTicker } from "@/components/SeasonalTicker";
 import { Hero } from "@/components/Hero";
 import { ResearchStories, CollaborationPaths, ResourceLinks } from "@/components/ResearchStories";
 
@@ -63,6 +64,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-cream-soft">
       <Header locale="en" />
+      <SeasonalTicker locale="en" />
       <main id="main" className="portal-home portal-en">
         <Hero locale="en" />
         <StationLatest locale="en" />

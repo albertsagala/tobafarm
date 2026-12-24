@@ -4,7 +4,7 @@ import Link from "next/link";
 export function Hero({locale="id"}:{locale?:"en"|"id"}) {
   const en=locale==="en", lab=en?"/virtual-lab/":"/id/lab-virtual/";
   const t=(english:string,indonesian:string)=>en?english:indonesian;
-  return <section id="top" className="bg-white pt-[72px] lg:pt-[108px]">
+  return <section id="top" className="bg-white pt-[108px] lg:pt-[144px]">
     <div style={{position:"relative",isolation:"isolate",zIndex:0,overflow:"hidden"}} className="relative isolate z-0 flex min-h-[490px] items-end overflow-hidden bg-navy text-white md:min-h-[535px] lg:min-h-[565px]">
       <Image src="/images/gallery/container-overview.jpg" alt={t("Actual instrumented container farm in North Sumatra","Fasilitas kontainer riset berinstrumen di Sumatera Utara")} fill sizes="100vw" preload style={{pointerEvents:"none",zIndex:0,objectFit:"cover"}} className="pointer-events-none object-cover object-center"/>
       <div aria-hidden style={{position:"absolute",inset:0,zIndex:1,pointerEvents:"none",background:"linear-gradient(90deg, rgba(16,43,67,.98), rgba(16,43,67,.88) 55%, rgba(16,43,67,.32))"}}/>

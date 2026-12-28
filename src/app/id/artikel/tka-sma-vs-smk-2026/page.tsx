@@ -111,7 +111,7 @@ export default function TkaSmaVsSmkArticleId() {
                     <div className="py-3"><dt className="text-xs uppercase tracking-wide text-muted">Cakupan</dt><dd className="mt-1 font-medium text-forest-deep">Rerata nasional SMA dan SMK</dd></div>
                     <div className="py-3"><dt className="text-xs uppercase tracking-wide text-muted">Selisih bahasa</dt><dd className="mt-1 font-medium text-forest-deep">32,71–32,89 poin</dd></div>
                     <div className="py-3"><dt className="text-xs uppercase tracking-wide text-muted">Selisih Matematika</dt><dd className="mt-1 font-medium text-forest-deep">1,75 poin</dd></div>
-                    <div className="py-3"><dt className="text-xs uppercase tracking-wide text-muted">Pengumuman</dt><dd className="mt-1 font-medium text-forest-deep">23 Desember 2026</dd></div>
+                    <div className="py-3"><dt className="text-xs uppercase tracking-wide text-muted">Pengumuman</dt><dd className="mt-1 font-medium text-forest-deep">24 Desember 2026</dd></div>
                   </dl>
                 </div>
                 <p className="mt-5 text-sm leading-6 text-muted">TKA merupakan salah satu sumber informasi tentang kompetensi akademik. Keberhasilan pendidikan vokasi membutuhkan bukti tambahan tentang keterampilan praktik dan kesiapan kerja.</p>

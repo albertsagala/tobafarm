@@ -29,7 +29,7 @@ export default function ResearchFunding() {
         <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">Priority calls for research proposals in Indonesia, Asia and beyond, selected for their relevance to intelligent agriculture, AI, IoT and climate resilience.</p>
         <p className="mt-4 text-sm text-muted">Editorial snapshot: {reviewed}. This is not a live funding feed. Status refers to the review date; confirm current deadlines and eligibility on the official portals before applying.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[["3", "Calls open at review"], ["1", "Upcoming calls"], ["1", "Watchlist programmes"]].map(([value,label]) => (
+          {[["2", "Research calls open at review"], ["1", "Upcoming calls"], ["1", "Watchlist programmes"]].map(([value,label]) => (
             <div key={label} className="rounded-2xl border border-[var(--line)] bg-white p-5"><p className="font-display text-3xl text-forest-deep">{value}</p><p className="mt-1 text-sm text-muted">{label}</p></div>
           ))}
         </div>

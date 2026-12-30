@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const references = [
   ["Reuters, 30 Dec 2026 — Banks tighten cyber defences amid wave of year-end attacks","https://www.reuters.com/legal/government/wrapup-banks-tighten-cyber-defences-amid-wave-year-end-attacks-2026-12-30/"],
   ["Reuters, 30 Dec 2026 — Malta's biggest bank partially resumes services after suspected cyber attack","https://www.reuters.com/technology/maltas-biggest-bank-keeps-online-services-suspended-third-day-over-cyber-fears-2026-12-30/"],
-  ["Reuters, 30 Dec 2026 — India asks banks to simulate cyberattacks as AI-powered threats mount","https://www.reuters.com/world/india/india-asks-banks-simulate-cyberattacks-ai-powered-threats-mount-2026-12-30/"],
+  ["Reuters, 30 Dec 2026 — India asks banks to simulate cyberattacks as AI-powered threats mount","https://www.reuters.com/world/india/india-asks-banks-simulate-cyberattacks-ai-powered-threats-mount-sources-say-2026-12-30/"],
   ["OJK — Strengthening banks' cybersecurity ahead of year-end holidays, 21 Dec 2026","https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Minta-Bank-Perkuat-Keamanan-Siber-Jelang-Libur-Akhir-Tahun.aspx"],
   ["OJK — PADK No. 1 of 2026 on IT governance for commercial banks","https://ojk.go.id/id/regulasi/Pages/PADK-1-Tahun-2026-Penyelenggaraan-Teknologi-Informasi-oleh-Bank-Umum.aspx"],
   ["OJK — Artificial Intelligence Governance for Indonesian Banks, 29 Apr 2025","https://ojk.go.id/en/Publikasi/Roadmap-dan-Pedoman/Perbankan/Pages/Indonesia-Artificial-Intelligence-Governance-for-Banking.aspx"],

@@ -19,7 +19,8 @@
         "Keputusan pertanian menjadi lebih baik ketika pengamatan dicatat secara konsisten.",
         "Gabungkan pengamatan lapangan dengan informasi cuaca setempat dan fase pertumbuhan tanaman.",
         "Mulailah dari satu masalah pertanian yang dapat diukur, lalu pantau apakah tindakan yang dilakukan memberi hasil."
-      ]
+      ],
+      "angle_id": "penerapan pertanian presisi dan pengambilan keputusan di lahan"
     },
     {
       "day": "tuesday",
@@ -38,7 +39,8 @@
         "Sensor mengukur kondisi lingkungan atau kondisi lahan.",
         "Gateway mengumpulkan dan meneruskan data perangkat melalui jaringan.",
         "Dashboard mengubah data yang masuk menjadi informasi yang dapat dipantau."
-      ]
+      ],
+      "angle_id": "sensor, gateway, konektivitas, dan pemantauan kondisi lahan"
     },
     {
       "day": "wednesday",
@@ -57,7 +59,8 @@
         "Hasil AI bergantung pada kualitas dan relevansi data masukan.",
         "Prediksi perlu diperiksa dengan kondisi setempat dan pengamatan lapangan.",
         "AI adalah alat bantu pengambilan keputusan, bukan pengganti pertimbangan agronomis."
-      ]
+      ],
+      "angle_id": "analisis berbantuan AI, prakiraan, dan penggunaan data secara bertanggung jawab"
     },
     {
       "day": "thursday",
@@ -76,7 +79,8 @@
         "Kondisi dapat berbeda antar lokasi, bahkan di dalam satu kawasan yang lebih luas.",
         "Stasiun cuaca lokal dapat mencatat suhu, kelembapan, curah hujan, dan angin jika didukung sensor yang sesuai.",
         "Catatan yang terkumpul membantu memahami pola; rekaman singkat belum dapat disebut sebagai normal iklim."
-      ]
+      ],
+      "angle_id": "stasiun cuaca, iklim mikro, catatan iklim, dan keputusan waktu tanam"
     },
     {
       "day": "friday",
@@ -95,7 +99,8 @@
         "Otomasi dapat mengurangi pekerjaan berulang jika diterapkan pada tugas yang jelas.",
         "Drone dan penginderaan jarak jauh dapat membantu observasi dengan tetap memperhatikan aturan setempat dan kesesuaian data.",
         "Teknologi memberi nilai ketika menyelesaikan masalah nyata di lahan dan dapat dipelihara."
-      ]
+      ],
+      "angle_id": "robotika, drone, otomasi, dan teknologi pertanian yang sedang berkembang"
     }
   ],
   "editorial_rules": [

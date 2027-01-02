@@ -1,0 +1,38 @@
+{
+  "cadence": "monday-friday",
+  "language": "English headline and main explanation; Indonesian translation or summary",
+  "weekly_pillars": [
+    {
+      "day": "monday",
+      "category": "Smart Farming",
+      "angle": "Practical precision agriculture and farm decision-making"
+    },
+    {
+      "day": "tuesday",
+      "category": "Agricultural IoT",
+      "angle": "Sensors, gateways, connectivity, and field monitoring"
+    },
+    {
+      "day": "wednesday",
+      "category": "AI in Agriculture",
+      "angle": "AI-assisted analysis, forecasting, and responsible use of data"
+    },
+    {
+      "day": "thursday",
+      "category": "Agroclimate Technology",
+      "angle": "Weather stations, microclimate, climate records, and planting decisions"
+    },
+    {
+      "day": "friday",
+      "category": "Future Agriculture",
+      "angle": "Robotics, drones, automation, and emerging agricultural technology"
+    }
+  ],
+  "editorial_rules": [
+    "Verify technical claims against credible primary or institutional sources.",
+    "Distinguish measured field data from forecasts, estimates, and simulations.",
+    "Use Toba Smart Farming implementation examples only when confirmed.",
+    "Use licensed, original, or generated visual assets; do not copy copyrighted graphics.",
+    "Require human approval before setting approved=true."
+  ]
+}

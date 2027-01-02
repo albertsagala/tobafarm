@@ -1,0 +1,17 @@
+{
+  "timezone": "Asia/Jakarta",
+  "schedule": {
+    "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+    "local_time": "18:00",
+    "cron_utc": "0 11 * * 1-5"
+  },
+  "language": "en-id",
+  "design_style": "professional-scientific",
+  "destination": "facebook-page",
+  "image": {
+    "width": 1080,
+    "height": 1350,
+    "format": "jpg"
+  },
+  "approval_required": true
+}

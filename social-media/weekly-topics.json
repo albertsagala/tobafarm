@@ -13,7 +13,13 @@
         "Combine field observations with local weather and crop-stage information.",
         "Start with one measurable farm problem and track whether an intervention helps."
       ],
-      "visual_brief": "A clean scientific infographic showing a farmer comparing field observations, weather information and crop records before making a decision."
+      "visual_brief": "A clean scientific infographic showing a farmer comparing field observations, weather information and crop records before making a decision.",
+      "topic_id": "Dari intuisi menuju keputusan pertanian berbasis informasi",
+      "key_points_id": [
+        "Keputusan pertanian menjadi lebih baik ketika pengamatan dicatat secara konsisten.",
+        "Gabungkan pengamatan lapangan dengan informasi cuaca setempat dan fase pertumbuhan tanaman.",
+        "Mulailah dari satu masalah pertanian yang dapat diukur, lalu pantau apakah tindakan yang dilakukan memberi hasil."
+      ]
     },
     {
       "day": "tuesday",
@@ -26,7 +32,13 @@
         "A gateway collects and forwards device readings through a network.",
         "A dashboard turns incoming observations into information people can monitor."
       ],
-      "visual_brief": "A vertical visual sequence: field sensor, wireless gateway, cloud/server and a farm monitoring dashboard."
+      "visual_brief": "A vertical visual sequence: field sensor, wireless gateway, cloud/server and a farm monitoring dashboard.",
+      "topic_id": "Bagaimana IoT pertanian menghubungkan lahan dengan dashboard",
+      "key_points_id": [
+        "Sensor mengukur kondisi lingkungan atau kondisi lahan.",
+        "Gateway mengumpulkan dan meneruskan data perangkat melalui jaringan.",
+        "Dashboard mengubah data yang masuk menjadi informasi yang dapat dipantau."
+      ]
     },
     {
       "day": "wednesday",
@@ -39,7 +51,13 @@
         "Predictions should be checked against local conditions and field observations.",
         "AI is a decision-support tool, not a replacement for agronomic judgment."
       ],
-      "visual_brief": "A professional infographic linking farm data, AI-assisted analysis and a human decision-maker, with a clear responsible-AI message."
+      "visual_brief": "A professional infographic linking farm data, AI-assisted analysis and a human decision-maker, with a clear responsible-AI message.",
+      "topic_id": "AI membantu keputusan pertanian jika datanya dapat diandalkan",
+      "key_points_id": [
+        "Hasil AI bergantung pada kualitas dan relevansi data masukan.",
+        "Prediksi perlu diperiksa dengan kondisi setempat dan pengamatan lapangan.",
+        "AI adalah alat bantu pengambilan keputusan, bukan pengganti pertimbangan agronomis."
+      ]
     },
     {
       "day": "thursday",
@@ -52,7 +70,13 @@
         "A local weather station can record conditions such as temperature, humidity, rainfall and wind when supported by its sensors.",
         "Accumulated records help users understand patterns; a short record is not yet a climate normal."
       ],
-      "visual_brief": "A vertical explainer showing a compact weather station, live readings, a growing historical chart and a farmer reviewing conditions."
+      "visual_brief": "A vertical explainer showing a compact weather station, live readings, a growing historical chart and a farmer reviewing conditions.",
+      "topic_id": "Mengapa pengamatan agroklimat lokal itu penting",
+      "key_points_id": [
+        "Kondisi dapat berbeda antar lokasi, bahkan di dalam satu kawasan yang lebih luas.",
+        "Stasiun cuaca lokal dapat mencatat suhu, kelembapan, curah hujan, dan angin jika didukung sensor yang sesuai.",
+        "Catatan yang terkumpul membantu memahami pola; rekaman singkat belum dapat disebut sebagai normal iklim."
+      ]
     },
     {
       "day": "friday",
@@ -65,7 +89,13 @@
         "Drones and remote sensing can support observation, subject to local rules and suitable data.",
         "Technology creates value when it solves a real farm problem and is maintainable."
       ],
-      "visual_brief": "A modern but realistic farm infographic featuring a field worker, connected sensors, a drone and an automation workflow."
+      "visual_brief": "A modern but realistic farm infographic featuring a field worker, connected sensors, a drone and an automation workflow.",
+      "topic_id": "Pertanian masa depan yang terhubung, terukur, dan berpusat pada manusia",
+      "key_points_id": [
+        "Otomasi dapat mengurangi pekerjaan berulang jika diterapkan pada tugas yang jelas.",
+        "Drone dan penginderaan jarak jauh dapat membantu observasi dengan tetap memperhatikan aturan setempat dan kesesuaian data.",
+        "Teknologi memberi nilai ketika menyelesaikan masalah nyata di lahan dan dapat dipelihara."
+      ]
     }
   ],
   "editorial_rules": [

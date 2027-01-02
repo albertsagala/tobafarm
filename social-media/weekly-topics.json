@@ -1,38 +1,115 @@
 {
   "cadence": "monday-friday",
-  "language": "English headline and main explanation; Indonesian translation or summary",
+  "language": "English headline and narration; Indonesian translation/subtitles",
   "weekly_pillars": [
     {
       "day": "monday",
       "category": "Smart Farming",
-      "angle": "Practical precision agriculture and farm decision-making"
+      "format": "post",
+      "angle": "Practical precision agriculture and farm decision-making",
+      "topic": "From intuition to informed farm decisions",
+      "key_points": [
+        "Farm decisions improve when observations are recorded consistently.",
+        "Combine field observations with local weather and crop-stage information.",
+        "Start with one measurable farm problem and track whether an intervention helps."
+      ],
+      "visual_brief": "A clean scientific infographic showing a farmer comparing field observations, weather information and crop records before making a decision.",
+      "topic_id": "Dari intuisi menuju keputusan pertanian berbasis informasi",
+      "key_points_id": [
+        "Keputusan pertanian menjadi lebih baik ketika pengamatan dicatat secara konsisten.",
+        "Gabungkan pengamatan lapangan dengan informasi cuaca setempat dan fase pertumbuhan tanaman.",
+        "Mulailah dari satu masalah pertanian yang dapat diukur, lalu pantau apakah tindakan yang dilakukan memberi hasil."
+      ],
+      "angle_id": "penerapan pertanian presisi dan pengambilan keputusan di lahan"
     },
     {
       "day": "tuesday",
       "category": "Agricultural IoT",
-      "angle": "Sensors, gateways, connectivity, and field monitoring"
+      "format": "reel",
+      "angle": "Sensors, gateways, connectivity, and field monitoring",
+      "topic": "How agricultural IoT connects the field to a dashboard",
+      "key_points": [
+        "A sensor measures a field or environmental condition.",
+        "A gateway collects and forwards device readings through a network.",
+        "A dashboard turns incoming observations into information people can monitor."
+      ],
+      "visual_brief": "A vertical visual sequence: field sensor, wireless gateway, cloud/server and a farm monitoring dashboard.",
+      "topic_id": "Bagaimana IoT pertanian menghubungkan lahan dengan dashboard",
+      "key_points_id": [
+        "Sensor mengukur kondisi lingkungan atau kondisi lahan.",
+        "Gateway mengumpulkan dan meneruskan data perangkat melalui jaringan.",
+        "Dashboard mengubah data yang masuk menjadi informasi yang dapat dipantau."
+      ],
+      "angle_id": "sensor, gateway, konektivitas, dan pemantauan kondisi lahan"
     },
     {
       "day": "wednesday",
       "category": "AI in Agriculture",
-      "angle": "AI-assisted analysis, forecasting, and responsible use of data"
+      "format": "post",
+      "angle": "AI-assisted analysis, forecasting, and responsible use of data",
+      "topic": "AI supports agricultural decisions when the data is reliable",
+      "key_points": [
+        "AI output depends on the quality and relevance of its input data.",
+        "Predictions should be checked against local conditions and field observations.",
+        "AI is a decision-support tool, not a replacement for agronomic judgment."
+      ],
+      "visual_brief": "A professional infographic linking farm data, AI-assisted analysis and a human decision-maker, with a clear responsible-AI message.",
+      "topic_id": "AI membantu keputusan pertanian jika datanya dapat diandalkan",
+      "key_points_id": [
+        "Hasil AI bergantung pada kualitas dan relevansi data masukan.",
+        "Prediksi perlu diperiksa dengan kondisi setempat dan pengamatan lapangan.",
+        "AI adalah alat bantu pengambilan keputusan, bukan pengganti pertimbangan agronomis."
+      ],
+      "angle_id": "analisis berbantuan AI, prakiraan, dan penggunaan data secara bertanggung jawab"
     },
     {
       "day": "thursday",
       "category": "Agroclimate Technology",
-      "angle": "Weather stations, microclimate, climate records, and planting decisions"
+      "format": "reel",
+      "angle": "Weather stations, microclimate, climate records, and planting decisions",
+      "topic": "Why local agroclimate observations matter",
+      "key_points": [
+        "Conditions can vary between locations, even within one wider region.",
+        "A local weather station can record conditions such as temperature, humidity, rainfall and wind when supported by its sensors.",
+        "Accumulated records help users understand patterns; a short record is not yet a climate normal."
+      ],
+      "visual_brief": "A vertical explainer showing a compact weather station, live readings, a growing historical chart and a farmer reviewing conditions.",
+      "topic_id": "Mengapa pengamatan agroklimat lokal itu penting",
+      "key_points_id": [
+        "Kondisi dapat berbeda antar lokasi, bahkan di dalam satu kawasan yang lebih luas.",
+        "Stasiun cuaca lokal dapat mencatat suhu, kelembapan, curah hujan, dan angin jika didukung sensor yang sesuai.",
+        "Catatan yang terkumpul membantu memahami pola; rekaman singkat belum dapat disebut sebagai normal iklim."
+      ],
+      "angle_id": "stasiun cuaca, iklim mikro, catatan iklim, dan keputusan waktu tanam"
     },
     {
       "day": "friday",
       "category": "Future Agriculture",
-      "angle": "Robotics, drones, automation, and emerging agricultural technology"
+      "format": "post",
+      "angle": "Robotics, drones, automation, and emerging agricultural technology",
+      "topic": "The future farm is connected, measurable and people-centered",
+      "key_points": [
+        "Automation can reduce repetitive work when applied to a clearly defined task.",
+        "Drones and remote sensing can support observation, subject to local rules and suitable data.",
+        "Technology creates value when it solves a real farm problem and is maintainable."
+      ],
+      "visual_brief": "A modern but realistic farm infographic featuring a field worker, connected sensors, a drone and an automation workflow.",
+      "topic_id": "Pertanian masa depan yang terhubung, terukur, dan berpusat pada manusia",
+      "key_points_id": [
+        "Otomasi dapat mengurangi pekerjaan berulang jika diterapkan pada tugas yang jelas.",
+        "Drone dan penginderaan jarak jauh dapat membantu observasi dengan tetap memperhatikan aturan setempat dan kesesuaian data.",
+        "Teknologi memberi nilai ketika menyelesaikan masalah nyata di lahan dan dapat dipelihara."
+      ],
+      "angle_id": "robotika, drone, otomasi, dan teknologi pertanian yang sedang berkembang"
     }
   ],
   "editorial_rules": [
-    "Verify technical claims against credible primary or institutional sources.",
+    "Do not invent statistics, study findings, citations, field results, or product capabilities.",
+    "Verify technical claims against credible primary or institutional sources before approval.",
     "Distinguish measured field data from forecasts, estimates, and simulations.",
-    "Use Toba Smart Farming implementation examples only when confirmed.",
-    "Use licensed, original, or generated visual assets; do not copy copyrighted graphics.",
-    "Require human approval before setting approved=true."
+    "Only describe Toba Smart Farming implementations that have been confirmed by the project owner.",
+    "Use original, licensed, or generated visual assets; do not copy copyrighted graphics.",
+    "Every generated item must remain approved=false until a human checks facts, sources, language, and media rights.",
+    "The first-stage generator creates structured editorial drafts and research prompts; it does not claim to perform live web research or AI model inference."
   ]
 }

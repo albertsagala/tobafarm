@@ -1,37 +1,35 @@
-# TobaFarm Smart Social Media Automation
+# TobaFarm Smart Social Content Automation
 
-A guarded publishing pipeline for the Toba Smart Farming Facebook Page.
+This workflow prepares bilingual content drafts for the owner's personal Facebook profile. It does not publish automatically to a Facebook Page or personal profile.
 
-## Schedule
+## Schedule and weekly formats
 - Monday-Friday at 18:00 Asia/Jakarta (11:00 UTC).
-- GitHub Actions scheduled workflows run from the default branch. Merge this workflow to `main` only after configuration and testing.
+- Monday: Smart Farming — Post/flyer brief.
+- Tuesday: Agricultural IoT — Reels script.
+- Wednesday: AI in Agriculture — Post/flyer brief.
+- Thursday: Agroclimate Technology — Reels script.
+- Friday: Future Agriculture — Post/flyer brief.
 
-## Daily content contract
-Create one file per publication date at `social-media/queue/YYYY-MM-DD.json`:
+## Stage 1-2: scheduler and content draft generation
+GitHub Actions runs `scripts/social-content-generator.mjs` and writes one dated draft to `social-media/drafts/YYYY-MM-DD.json`.
+Each draft contains:
+- English and Indonesian captions.
+- A visual brief for a Post or a voice-over/subtitle storyboard for Reels.
+- Research questions and source-verification requirements.
+- `approved: false` and `publication_status: "draft"`.
 
-```json
-{
-  "approved": true,
-  "title": "Example topic",
-  "caption": "English caption here\n\nBahasa Indonesia: ...",
-  "image": "social-media/assets/YYYY-MM-DD-example.jpg"
-}
-```
+The generator is deterministic and template-based. It does not call a paid AI API or claim to perform live web research. Verify claims and add trustworthy sources before approval.
 
-The image must be committed to the repository. Keep `approved` false (or omit it) until a human has reviewed the factual claims, image rights, spelling, and caption. The publisher skips missing or unapproved content.
+## Personal Facebook profile publishing
+Meta's supported Graph API publishing workflow is designed for Pages, not direct publishing to personal profiles. This repository therefore prepares content for manual publication: review the draft, create/download the media, copy the caption, and publish through Facebook yourself.
 
-## Required GitHub Actions secrets
-- `META_PAGE_ID`: Facebook Page ID.
-- `META_PAGE_ACCESS_TOKEN`: Page access token with the required publishing permission.
+## Safety
+- No Facebook password, personal-profile token, or Page token is required.
+- No automatic publication occurs.
+- Never set a draft to approved or published merely because the workflow generated it.
+- Do not add secrets for the retired Page publisher to this workflow.
 
-Optional repository variable:
-- `META_GRAPH_API_VERSION`: supported Graph API version, e.g. `vXX.X` after checking Meta's current supported version.
-
-## Safety and duplicate protection
-- The workflow uses a concurrency group to prevent overlapping runs.
-- `social-media/published.json` records successful post IDs by date.
-- The workflow commits that state after a successful publication.
-- Never put access tokens in source files, content JSON, or logs.
-
-## Important limitations
-This first implementation is the scheduler and guarded Facebook image publisher. AI research, bilingual copy generation, and flyer rendering still need a configured content-generation provider/template integration. Do not claim those stages are automatic until they are connected and tested.
+## Next stages
+- Connect a source-verification/research provider.
+- Generate original flyer and vertical video assets.
+- Add a TobaFarm dashboard for preview, download, caption copy, and publication tracking.

@@ -42,7 +42,12 @@ export default function ClimateControlPage() {
       <section className="mt-8 rounded-3xl border border-[var(--line)] bg-white p-6 md:p-8">
         <div className="flex items-center gap-3"><Activity className="h-6 w-6 text-teal-deep" aria-hidden /><h2 className="font-display text-2xl text-forest-deep">System layers</h2></div>
         <div className="mt-6 grid gap-3 md:grid-cols-4">
-          {[[Thermometer, "Monitoring", "Ecowitt GW1100 → existing TobaFarm ingestion"], [Cloud, "Application", "TobaFarm database, climate API, rules and audit log"], [Wifi, "Cloud bridge", "Cloudflare Pages Function → Tuya Cloud API"], [Radio, "Actuation", "Tuya RF 433 MHz controller → AC remote protocol"]].map(([Icon, title, body]) => { const I = Icon as typeof Activity; return <div key={String(title)} className="rounded-2xl bg-cream-soft p-4"><I className="h-6 w-6 text-teal-deep" aria-hidden /><h3 className="mt-3 font-semibold text-forest-deep">{String(title)}</h3><p className="mt-2 text-sm leading-6 text-muted">{String(body)}</p></div>; })}
+          {([
+            { Icon: Thermometer, title: "Monitoring", body: "Ecowitt GW1100 → existing TobaFarm ingestion" },
+            { Icon: Cloud, title: "Application", body: "TobaFarm database, climate API, rules and audit log" },
+            { Icon: Wifi, title: "Cloud bridge", body: "Cloudflare Pages Function → Tuya Cloud API" },
+            { Icon: Radio, title: "Actuation", body: "Tuya RF 433 MHz controller → AC remote protocol" },
+          ] as const).map(({ Icon, title, body }) => <div key={title} className="rounded-2xl bg-cream-soft p-4"><Icon className="h-6 w-6 text-teal-deep" aria-hidden /><h3 className="mt-3 font-semibold text-forest-deep">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{body}</p></div>)}
         </div>
       </section>
       <section className="mt-8 rounded-3xl border border-[var(--line)] bg-white p-6 md:p-8">

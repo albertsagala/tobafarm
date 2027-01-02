@@ -1,3 +1,4 @@
+import { BaligeWeatherCard } from "@/components/BaligeWeatherCard";
 import { StationLatest } from "@/components/StationLatest";
 import { PortalQuickAccess } from "@/components/PortalQuickAccess";
 import { LatestArticles } from "@/components/LatestArticles";
@@ -29,6 +30,7 @@ export default function Home() {
       <SeasonalTicker locale="id" />
       <main id="main" className="portal-home">
         <Hero locale="id" />
+        <BaligeWeatherCard locale="id" />
         <StationLatest locale="id" />
         <ContentPillars locale="id" />
         <PortalQuickAccess locale="id" />

@@ -7,9 +7,13 @@ const parts = new Intl.DateTimeFormat("en-CA", {
   timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
 }).formatToParts(now);
 const dateParts = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-const date = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+const todayInJakarta = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+const date = process.env.TOBAFARM_DATE || todayInJakarta;
+if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T12:00:00+07:00`))) {
+  throw new Error(`Invalid TOBAFARM_DATE: ${date}; expected YYYY-MM-DD.`);
+}
 const weekday = new Intl.DateTimeFormat("en-US", { timeZone: timezone, weekday: "long" })
-  .format(now).toLowerCase();
+  .format(new Date(`${date}T12:00:00+07:00`)).toLowerCase();
 
 const topics = JSON.parse(fs.readFileSync("social-media/weekly-topics.json", "utf8"));
 const config = JSON.parse(fs.readFileSync("social-media/config.json", "utf8"));
@@ -45,7 +49,7 @@ const caption = isReel
 const storyboard = isReel ? topic.key_points.map((point, index) => ({
   scene: index + 1,
   voiceover_en: point,
-  subtitle_id: point,
+  subtitle_id: topic.key_points_id[index],
   suggested_visual: topic.visual_brief
 })) : [];
 
@@ -62,7 +66,7 @@ const draft = {
   caption,
   post_brief: isReel ? null : {
     canvas: "1080x1350",
-    headline: topic.topic,
+    headline: topic.topic,\n    headline_id: topic.topic_id,
     visual_direction: topic.visual_brief,
     key_points: topic.key_points
   },
@@ -72,7 +76,7 @@ const draft = {
     target_duration_seconds: 30,
     narration_language: "English",
     subtitle_language: "Indonesian",
-    opening_hook: topic.topic,
+    opening_hook: topic.topic,\n    opening_hook_id: topic.topic_id,
     scenes: storyboard,
     closing_cta: "Follow TobaFarm for practical smart agriculture insights."
   } : null,
